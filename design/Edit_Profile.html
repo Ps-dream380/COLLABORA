@@ -1,0 +1,493 @@
+<!DOCTYPE html><html lang="th"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edit Profile — COLLABORA</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="dd99def0a554cd51===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#5D688A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#DAE2FF',
+        'on-primary-container': '#0E1A38',
+        'secondary': '#F7A5A5',
+        'on-secondary': '#390A0E',
+        'secondary-container': '#FFDAD9',
+        'on-secondary-container': '#541F21',
+        'orange': '#FFDBB6',
+        'on-orange': '#2A1802',
+        'orange-container': '#FFEEDF',
+        'on-orange-container': '#5A4227',
+        'yellow': '#F4CE72',
+        'on-yellow': '#251A00',
+        'yellow-container': '#FFEFD1',
+        'on-yellow-container': '#5A4400',
+        'background': '#FFFBFF',
+        'on-background': '#201A19',
+        'surface': '#FFF2EF',
+        'on-surface': '#201A19',
+        'surface-container-low': '#FBEEEB',
+        'surface-container': '#ECE0DD',
+        'surface-container-high': '#D0C4C1',
+        'on-surface-variant': '#4D4543',
+        'outline': '#76777E',
+        'outline-variant': '#ECE0DD',
+        'success': '#1B7A4B',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFEFD1',
+        'on-warning-container': '#5A4400',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Google Sans"', 'sans-serif'],
+        'headline': ['"Google Sans"', 'sans-serif'],
+        'title': ['"Google Sans"', 'sans-serif'],
+        'body': ['"Noto Sans Thai"', 'sans-serif'],
+        'label': ['"Noto Sans Thai"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.8px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700;800&amp;family=Noto+Sans+Thai:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Dark Top Header -->
+    <header class="sticky top-0 z-30 bg-on-surface text-surface">
+      <div class="max-w-[1440px] mx-auto px-4 md:px-8 h-16 flex items-center justify-between gap-4">
+        <a href="../explore-dashboard/ExploreDashboard.html" class="flex items-center gap-2.5 shrink-0">
+          <span class="w-8 h-8 rounded-md bg-primary flex items-center justify-center text-on-primary shadow-sm">
+            <span class="material-symbols-outlined text-[18px]">hub</span>
+          </span>
+          <span class="font-display text-title-lg text-surface tracking-tight" data-design-text-token="title-lg">COLLABORA</span>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-6" aria-label="Main navigation">
+          <a href="../user-profile/UserProfile.html" class="inline-flex items-center gap-2 text-surface font-label text-label-lg" aria-current="page">
+            <span class="material-symbols-outlined text-[18px]">person</span>
+            <span data-design-text-token="label-lg">Profile</span>
+          </a>
+          <a href="../explore-dashboard/ExploreDashboard.html" aria-label="Explore" class="text-surface/70 hover:text-surface transition-colors">
+            <span class="material-symbols-outlined text-[20px]">explore</span>
+          </a>
+          <a href="../my-projects/MyProjects.html" aria-label="My Projects" class="text-surface/70 hover:text-surface transition-colors">
+            <span class="material-symbols-outlined text-[20px]">folder_special</span>
+          </a>
+          <a href="../project-workspace/ProjectWorkspace.html" aria-label="My Workspace" class="text-surface/70 hover:text-surface transition-colors">
+            <span class="material-symbols-outlined text-[20px]">workspaces</span>
+          </a>
+          <a href="../task-board-flow/TaskBoardFlow.html" aria-label="Task Board" class="text-surface/70 hover:text-surface transition-colors">
+            <span class="material-symbols-outlined text-[20px]">account_tree</span>
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-3">
+          <div id="langSwitcher" class="inline-flex items-center rounded-full bg-surface/15 p-0.5 border border-surface/20 shrink-0" role="group" aria-label="Language switcher">
+          <button type="button" data-lang="en" class="px-2 py-0.5 rounded-full text-[11px] font-label text-surface/80 hover:text-surface transition-colors">EN</button>
+          <button type="button" data-lang="th" class="px-2 py-0.5 rounded-full text-[11px] font-label bg-surface text-on-surface transition-colors">ไทย</button>
+        </div>
+          <a href="../user-profile/UserProfile.html" class="flex items-center gap-2.5 pl-1 pr-2 py-1 rounded-full bg-surface/15 transition-colors" aria-label="Profile">
+            <span class="w-8 h-8 rounded-full bg-surface/20 flex items-center justify-center text-surface">
+              <span class="material-symbols-outlined text-[18px]">person</span>
+            </span>
+            <div class="hidden lg:flex flex-col text-left leading-tight">
+              <span class="font-label text-label-md text-surface" data-design-text-token="label-md">Your Name</span>
+              <span class="text-[11px] text-surface/65">Profile</span>
+            </div>
+          </a>
+        </div>
+</div>
+    </header>
+
+    <!-- Main Edit Profile Content -->
+    <main class="flex-1 w-full bg-surface-container-low/50 py-8 md:py-10 pb-24 md:pb-14">
+      <div class="max-w-[1120px] w-full mx-auto px-5 md:px-8 flex flex-col gap-6">
+
+        <!-- Contextual Header -->
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div class="flex flex-col gap-1">
+            <a href="../user-profile/UserProfile.html" class="inline-flex items-center gap-1.5 font-label text-label-md text-on-surface-variant hover:text-primary transition-colors w-fit">
+              <span class="material-symbols-outlined text-[18px]">arrow_back</span>
+              <span>Back to Profile</span>
+            </a>
+            <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Edit Profile</h1>
+          </div>
+
+          <div class="flex items-center gap-2.5">
+            <a href="../user-profile/UserProfile.html" class="px-5 py-2.5 rounded-full border border-outline-variant bg-background text-on-surface font-label text-label-md hover:bg-surface-container-low transition-colors">
+              <span>Cancel</span>
+            </a>
+            <button type="submit" form="editProfileForm" class="px-5 py-2.5 rounded-full bg-on-surface text-surface font-label text-label-md hover:opacity-90 transition-opacity">
+              <span>Save Changes</span>
+            </button>
+          </div>
+        </div>
+
+        <form id="editProfileForm" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+          <!-- Left Column: Avatar & Availability -->
+          <aside class="lg:col-span-4 flex flex-col gap-5">
+            <div class="rounded-2xl bg-background border border-outline-variant p-6 flex flex-col items-center text-center gap-4 shadow-xs">
+              <div class="relative">
+                <div class="w-24 h-24 rounded-full bg-surface border border-outline-variant flex items-center justify-center text-on-surface-variant">
+                  <span class="material-symbols-outlined text-[40px]">person</span>
+                </div>
+                <label class="absolute bottom-0 right-0 w-8 h-8 rounded-full bg-on-surface text-surface flex items-center justify-center cursor-pointer shadow-sm hover:opacity-90" title="Upload photo">
+                  <span class="material-symbols-outlined text-[16px]">photo_camera</span>
+                  <input type="file" accept="image/*" class="sr-only">
+                </label>
+              </div>
+              <div class="flex flex-col gap-0.5">
+                <span class="font-title text-title-md text-on-surface">Profile Photo</span>
+                <span class="text-body-sm text-on-surface-variant">JPG or PNG, max 2MB</span>
+              </div>
+            </div>
+
+            <div class="rounded-2xl bg-background border border-outline-variant p-6 flex flex-col gap-4 shadow-xs">
+              <h2 class="font-title text-title-md text-on-surface">Availability</h2>
+              <div class="flex flex-col gap-2">
+                <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-outline-variant bg-background cursor-pointer">
+                  <input type="radio" name="availability" value="open" class="text-primary focus:ring-primary">
+                  <span class="font-label text-label-md text-on-surface">Open to Collaborate</span>
+                </label>
+                <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-outline-variant bg-background cursor-pointer">
+                  <input type="radio" name="availability" value="looking" class="text-primary focus:ring-primary">
+                  <span class="font-label text-label-md text-on-surface">Looking for Team</span>
+                </label>
+                <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-outline-variant bg-background cursor-pointer">
+                  <input type="radio" name="availability" value="busy" class="text-primary focus:ring-primary">
+                  <span class="font-label text-label-md text-on-surface">Busy</span>
+                </label>
+              </div>
+            </div>
+          </aside>
+
+          <!-- Right Column: Basic Info, Skills, Links -->
+          <section class="lg:col-span-8 flex flex-col gap-5">
+            <div class="rounded-2xl bg-background border border-outline-variant p-6 md:p-7 flex flex-col gap-5 shadow-xs">
+              <h2 class="font-title text-title-lg text-on-surface">Basic Information</h2>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <label class="flex flex-col gap-1.5">
+                  <span class="font-label text-label-md text-on-surface-variant">Display Name</span>
+                  <input type="text" placeholder="Your Name" class="w-full px-3.5 py-2.5 rounded-lg bg-surface-container-low/60 border border-outline-variant text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+                </label>
+
+                <label class="flex flex-col gap-1.5">
+                  <span class="font-label text-label-md text-on-surface-variant">Primary Discipline</span>
+                  <select class="w-full px-3.5 py-2.5 rounded-lg bg-surface-container-low/60 border border-outline-variant text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+                    <option value disabled selected>Select your discipline</option>
+                    <option value="design">UI/UX Design</option>
+                    <option value="frontend">Frontend Engineering</option>
+                    <option value="backend">Backend &amp; AI</option>
+                    <option value="product">Product &amp; Strategy</option>
+                    <option value="media">Sound &amp; Media</option>
+                  </select>
+                </label>
+              </div>
+
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-md text-on-surface-variant">Headline</span>
+                <input type="text" placeholder="Share what you build..." class="w-full px-3.5 py-2.5 rounded-lg bg-surface-container-low/60 border border-outline-variant text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+              </label>
+
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-md text-on-surface-variant">Bio</span>
+                <textarea rows="3" placeholder="Tell teammates about your background..." class="w-full px-3.5 py-2.5 rounded-lg bg-surface-container-low/60 border border-outline-variant text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary"></textarea>
+              </label>
+            </div>
+
+            <!-- Skills & Roles -->
+            <div class="rounded-2xl bg-background border border-outline-variant p-6 md:p-7 flex flex-col gap-4 shadow-xs">
+              <div class="flex items-center justify-between">
+                <h2 class="font-title text-title-lg text-on-surface">Skills &amp; Disciplines</h2>
+                <span class="text-label-sm text-on-surface-variant">Max 8 skills</span>
+              </div>
+
+              <div id="skillsContainer" class="flex flex-wrap gap-2">
+                <span id="emptySkillsHint" class="text-body-sm text-on-surface-variant">No skills added yet</span>
+              </div>
+
+              <div class="flex items-center gap-2">
+                <input id="newSkillInput" type="text" placeholder="Add a skill (e.g., React, Prototyping)..." class="flex-1 px-3.5 py-2 rounded-lg bg-surface-container-low/60 border border-outline-variant text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+                <button type="button" id="addSkillBtn" class="px-4 py-2 rounded-lg bg-on-surface text-surface font-label text-label-md hover:opacity-90">Add</button>
+              </div>
+            </div>
+
+            <!-- Portfolio & Links -->
+            <div class="rounded-2xl bg-background border border-outline-variant p-6 md:p-7 flex flex-col gap-4 shadow-xs">
+              <h2 class="font-title text-title-lg text-on-surface">Portfolio &amp; Links</h2>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <label class="flex flex-col gap-1.5">
+                  <span class="font-label text-label-md text-on-surface-variant">Portfolio / Website</span>
+                  <input type="url" placeholder="https://yourportfolio.com" class="w-full px-3.5 py-2.5 rounded-lg bg-surface-container-low/60 border border-outline-variant text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+                </label>
+                <label class="flex flex-col gap-1.5">
+                  <span class="font-label text-label-md text-on-surface-variant">GitHub / Behance</span>
+                  <input type="url" placeholder="https://github.com/username" class="w-full px-3.5 py-2.5 rounded-lg bg-surface-container-low/60 border border-outline-variant text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+                </label>
+              </div>
+            </div>
+          </section>
+
+        </form>
+      </div>
+    </main>
+
+    <!-- Save Toast -->
+    <div id="saveToast" class="hidden fixed bottom-20 md:bottom-6 right-4 md:right-6 z-50 bg-success text-on-success px-4 py-3 rounded-md shadow-lg flex items-center gap-2.5">
+      <span class="material-symbols-outlined text-[20px]">check_circle</span>
+      <span class="font-label text-label-lg">Profile updated!</span>
+    </div>
+
+    <!-- Desktop Footer -->
+    <footer class="hidden md:block border-t border-outline-variant bg-surface">
+      <div class="max-w-7xl mx-auto px-6 py-6 flex items-center justify-between text-body-sm text-on-surface-variant">
+        <span>COLLABORA — From Ideas to Impact.</span>
+        <div class="flex items-center gap-6">
+          <a href="../explore-dashboard/ExploreDashboard.html" class="hover:text-on-surface">Explore</a>
+          <a href="../my-projects/MyProjects.html" class="hover:text-on-surface">My Projects</a>
+          <a href="../project-workspace/ProjectWorkspace.html" class="hover:text-on-surface">My Workspace</a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const form = document.getElementById('editProfileForm');
+      const toast = document.getElementById('saveToast');
+      const addSkillBtn = document.getElementById('addSkillBtn');
+      const newSkillInput = document.getElementById('newSkillInput');
+      const skillsContainer = document.getElementById('skillsContainer');
+
+      addSkillBtn.addEventListener('click', () => {
+        const val = newSkillInput.value.trim();
+        if (!val) return;
+        const hint = document.getElementById('emptySkillsHint');
+        if (hint) hint.remove();
+        const chip = document.createElement('span');
+        chip.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-md';
+        chip.innerHTML = `${val} <button type="button" aria-label="Remove skill" class="hover:opacity-70"><span class="material-symbols-outlined text-[14px]">close</span></button>`;
+        chip.querySelector('button').addEventListener('click', () => chip.remove());
+        skillsContainer.appendChild(chip);
+        newSkillInput.value = '';
+      });
+
+      try {
+        const savedUser = JSON.parse(localStorage.getItem('collabora_user') || '{}');
+        const textInputs = form.querySelectorAll('input[type="text"], textarea, select, input[type="url"]');
+        const nameEl = form.querySelector('input[placeholder*="Name"], input[placeholder*="ชื่อ"]');
+        if (nameEl && savedUser.name) nameEl.value = savedUser.name;
+        const headlineEl = form.querySelector('input[placeholder*="build"], input[placeholder*="สร้าง"]');
+        if (headlineEl && savedUser.headline) headlineEl.value = savedUser.headline;
+        const bioEl = form.querySelector('textarea');
+        if (bioEl && savedUser.bio) bioEl.value = savedUser.bio;
+        if (Array.isArray(savedUser.skills) && savedUser.skills.length) {
+          const hint = document.getElementById('emptySkillsHint');
+          if (hint) hint.remove();
+          savedUser.skills.forEach((s) => {
+            const chip = document.createElement('span');
+            chip.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-md';
+            chip.innerHTML = `${s} <button type="button" aria-label="Remove skill" class="hover:opacity-70"><span class="material-symbols-outlined text-[14px]">close</span></button>`;
+            chip.querySelector('button').addEventListener('click', () => chip.remove());
+            skillsContainer.appendChild(chip);
+          });
+        }
+      } catch (_) {}
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        try {
+          const prev = JSON.parse(localStorage.getItem('collabora_user') || '{}');
+          const nameEl = form.querySelector('input[placeholder*="Name"], input[placeholder*="ชื่อ"]');
+          const headlineEl = form.querySelector('input[placeholder*="build"], input[placeholder*="สร้าง"]');
+          const bioEl = form.querySelector('textarea');
+          const selectEl = form.querySelector('select');
+          const urlEls = form.querySelectorAll('input[type="url"]');
+          const skills = Array.from(skillsContainer.querySelectorAll('span.inline-flex')).map((el) => el.childNodes[0].textContent.trim()).filter(Boolean);
+          localStorage.setItem('collabora_user', JSON.stringify({
+            ...prev,
+            name: (nameEl && nameEl.value.trim()) || prev.name || 'Your Name',
+            headline: (headlineEl && headlineEl.value.trim()) || '',
+            bio: (bioEl && bioEl.value.trim()) || '',
+            discipline: (selectEl && selectEl.value) ? selectEl.options[selectEl.selectedIndex].text : (prev.discipline || ''),
+            skills,
+            portfolioUrl: (urlEls[0] && urlEls[0].value.trim()) || '',
+            githubUrl: (urlEls[1] && urlEls[1].value.trim()) || '',
+            loggedIn: true
+          }));
+        } catch (_) {}
+        toast.classList.remove('hidden');
+        setTimeout(() => {
+          window.location.href = '../user-profile/UserProfile.html';
+        }, 900);
+      });
+    })();
+  </script>
+  <script id="collabora-i18n">
+  (function () {
+    const TH = {
+      "COLLABORA": "COLLABORA",
+      "Explore": "สำรวจ",
+      "My Projects": "โปรเจกต์ของฉัน",
+      "My Workspace": "พื้นที่ทำงาน",
+      "Profile": "โปรไฟล์",
+      "Your Name": "ชื่อของคุณ",
+      "Back to Profile": "กลับไปหน้าโปรไฟล์",
+      "Edit Profile": "แก้ไขโปรไฟล์",
+      "Cancel": "ยกเลิก",
+      "Save Changes": "บันทึกการเปลี่ยนแปลง",
+      "Profile Photo": "รูปโปรไฟล์",
+      "JPG or PNG, max 2MB": "ไฟล์ JPG หรือ PNG ขนาดไม่เกิน 2MB",
+      "Availability": "สถานะความพร้อม",
+      "Open to Collaborate": "พร้อมร่วมโปรเจกต์",
+      "Looking for Team": "กำลังหาทีม",
+      "Busy": "ไม่ว่างชั่วคราว",
+      "Basic Information": "ข้อมูลพื้นฐาน",
+      "Display Name": "ชื่อที่แสดง",
+      "Primary Discipline": "สายงานหลัก",
+      "Select your discipline": "เลือกสายงานของคุณ",
+      "UI/UX Design": "ออกแบบ UI/UX",
+      "Frontend Engineering": "พัฒนา Frontend",
+      "Backend & AI": "พัฒนา Backend & AI",
+      "Product & Strategy": "ผลิตภัณฑ์และกลยุทธ์",
+      "Sound & Media": "เสียงและสื่อสร้างสรรค์",
+      "Headline": "คำแนะนำตัวสั้นๆ",
+      "Bio": "เกี่ยวกับฉัน",
+      "Skills & Disciplines": "ทักษะและสายงาน",
+      "Max 8 skills": "สูงสุด 8 ทักษะ",
+      "No skills added yet": "ยังไม่ได้เพิ่มทักษะ",
+      "Add": "เพิ่ม",
+      "Portfolio & Links": "ผลงานและลิงก์",
+      "Portfolio / Website": "พอร์ตโฟลิโอ / เว็บไซต์",
+      "GitHub / Behance": "GitHub / Behance",
+      "Profile updated!": "อัปเดตโปรไฟล์เรียบร้อยแล้ว!"
+    };
+
+    const TH_PH = {
+      "Your Name": "ชื่อของคุณ",
+      "Share what you build...": "บอกเล่าสิ่งที่คุณกำลังสร้าง...",
+      "Tell teammates about your background...": "เล่าประสบการณ์และความสนใจให้เพื่อนร่วมทีมรู้จัก...",
+      "Add a skill (e.g., React, Prototyping)...": "เพิ่มทักษะ (เช่น React, Prototyping)..."
+    };
+
+    const switcher = document.getElementById("langSwitcher");
+    if (!switcher) return;
+
+    function setActivePill(lang) {
+      switcher.querySelectorAll("button[data-lang]").forEach((btn) => {
+        const active = btn.dataset.lang === lang;
+        btn.className = active
+          ? "px-2 py-0.5 rounded-full text-[11px] font-label bg-surface text-on-surface transition-colors"
+          : "px-2 py-0.5 rounded-full text-[11px] font-label text-surface/80 hover:text-surface transition-colors";
+      });
+    }
+
+    function translateDOM(lang) {
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
+      let node;
+      while ((node = walker.nextNode())) {
+        const parent = node.parentElement;
+        if (!parent || parent.closest("#langSwitcher") || parent.tagName === "SCRIPT" || parent.tagName === "STYLE") continue;
+        if (parent.classList && parent.classList.contains("material-symbols-outlined")) continue;
+        const raw = node.nodeValue;
+        const trimmed = raw.trim();
+        if (!trimmed) continue;
+        if (node.__enText === undefined) node.__enText = raw;
+        if (lang === "th") {
+          const enTrimmed = node.__enText.trim();
+          if (TH[enTrimmed]) node.nodeValue = node.__enText.replace(enTrimmed, TH[enTrimmed]);
+        } else {
+          node.nodeValue = node.__enText;
+        }
+      }
+      document.querySelectorAll("input[placeholder], textarea[placeholder]").forEach((el) => {
+        if (el.dataset.enPh === undefined) el.dataset.enPh = el.getAttribute("placeholder") || "";
+        const enPh = el.dataset.enPh;
+        el.setAttribute("placeholder", lang === "th" && TH_PH[enPh] ? TH_PH[enPh] : enPh);
+      });
+      document.documentElement.lang = lang === "th" ? "th" : "en";
+      setActivePill(lang);
+    }
+
+    switcher.addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-lang]");
+      if (!btn) return;
+      const lang = btn.dataset.lang;
+      try { localStorage.setItem("collabora_lang", lang); } catch (_) {}
+      translateDOM(lang);
+    });
+
+    let saved = "th";
+    try { saved = localStorage.getItem("collabora_lang") || "th"; } catch (_) {}
+    translateDOM(saved);
+  })();
+  </script>
+
+
+</body></html>

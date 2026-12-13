@@ -1,0 +1,922 @@
+<!DOCTYPE html><html lang="th"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Feedback &amp; Revision Hub — COLLABORA</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="dd99def0a554cd51===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#5D688A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#DAE2FF',
+        'on-primary-container': '#0E1A38',
+        'secondary': '#F7A5A5',
+        'on-secondary': '#390A0E',
+        'secondary-container': '#FFDAD9',
+        'on-secondary-container': '#541F21',
+        'orange': '#FFDBB6',
+        'on-orange': '#2A1802',
+        'orange-container': '#FFEEDF',
+        'on-orange-container': '#5A4227',
+        'yellow': '#F4CE72',
+        'on-yellow': '#251A00',
+        'yellow-container': '#FFEFD1',
+        'on-yellow-container': '#5A4400',
+        'background': '#FFFBFF',
+        'on-background': '#201A19',
+        'surface': '#FFF2EF',
+        'on-surface': '#201A19',
+        'surface-container-low': '#FBEEEB',
+        'surface-container': '#ECE0DD',
+        'surface-container-high': '#D0C4C1',
+        'on-surface-variant': '#4D4543',
+        'outline': '#76777E',
+        'outline-variant': '#ECE0DD',
+        'success': '#1B7A4B',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFEFD1',
+        'on-warning-container': '#5A4400',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Google Sans"', 'sans-serif'],
+        'headline': ['"Google Sans"', 'sans-serif'],
+        'title': ['"Google Sans"', 'sans-serif'],
+        'body': ['"Noto Sans Thai"', 'sans-serif'],
+        'label': ['"Noto Sans Thai"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.8px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700;800&amp;family=Noto+Sans+Thai:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Dark Top Header -->
+    <header class="sticky top-0 z-30 bg-on-surface text-surface">
+      <div class="max-w-[1440px] mx-auto px-4 md:px-8 h-16 flex items-center justify-between gap-4">
+        <a href="../explore-dashboard/ExploreDashboard.html" class="flex items-center gap-2.5 shrink-0">
+          <span class="w-8 h-8 rounded-md bg-primary flex items-center justify-center text-on-primary shadow-sm">
+            <span class="material-symbols-outlined text-[18px]">hub</span>
+          </span>
+          <span class="font-display text-title-lg text-surface tracking-tight" data-design-text-token="title-lg">COLLABORA</span>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-6" aria-label="Main navigation">
+          <a href="../explore-dashboard/ExploreDashboard.html" aria-label="Explore" class="text-surface/70 hover:text-surface transition-colors">
+            <span class="material-symbols-outlined text-[20px]">explore</span>
+          </a>
+          <a href="../my-projects/MyProjects.html" aria-label="My Projects" class="text-surface/70 hover:text-surface transition-colors">
+            <span class="material-symbols-outlined text-[20px]">folder_special</span>
+          </a>
+          <a href="../project-workspace/ProjectWorkspace.html" aria-label="My Workspace" class="text-surface/70 hover:text-surface transition-colors">
+            <span class="material-symbols-outlined text-[20px]">workspaces</span>
+          </a>
+          <a href="../create-project/CreateProject.html" aria-label="Create Project" class="text-surface/70 hover:text-surface transition-colors">
+            <span class="material-symbols-outlined text-[20px]">add_box</span>
+          </a>
+          <a href="../task-board-flow/TaskBoardFlow.html" aria-label="Task Board" class="text-surface/70 hover:text-surface transition-colors">
+            <span class="material-symbols-outlined text-[20px]">account_tree</span>
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-3">
+          <div id="langSwitcher" class="inline-flex items-center rounded-full bg-surface/15 p-0.5 border border-surface/20 shrink-0" role="group" aria-label="Language switcher">
+            <button type="button" data-lang="en" class="px-2 py-0.5 rounded-full text-[11px] font-label text-surface/80 hover:text-surface transition-colors">EN</button>
+            <button type="button" data-lang="th" class="px-2 py-0.5 rounded-full text-[11px] font-label bg-surface text-on-surface transition-colors">ไทย</button>
+          </div>
+          <a href="../user-profile/UserProfile.html" class="flex items-center gap-2.5 pl-1 pr-2 py-1 rounded-full hover:bg-surface/10 transition-colors" aria-label="Profile">
+            <span class="w-8 h-8 rounded-full bg-surface/20 flex items-center justify-center text-surface">
+              <span class="material-symbols-outlined text-[18px]">person</span>
+            </span>
+            <div class="hidden lg:flex flex-col text-left leading-tight">
+              <span class="font-label text-label-md text-surface" data-design-text-token="label-md">Your Name</span>
+              <span class="text-[11px] text-surface/65">Profile</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-[1440px] w-full mx-auto p-5 md:p-8 pb-24 md:pb-12 flex flex-col gap-6">
+      <!-- Breadcrumb & Actions -->
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <a href="../project-detail/ProjectDetail.html" class="inline-flex items-center gap-2 text-label-md text-on-surface-variant hover:text-primary transition-colors">
+          <span class="material-symbols-outlined text-[18px]">arrow_back</span>
+          <span data-i18n="backToProject">กลับไปหน้ารายละเอียดโปรเจกต์</span>
+        </a>
+        <div class="flex items-center gap-2">
+          <a href="../project-workspace/ProjectWorkspace.html" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-surface border border-outline-variant font-label text-label-md text-on-surface hover:bg-surface-container-low transition-colors">
+            <span class="material-symbols-outlined text-[16px]">workspaces</span>
+            <span data-i18n="openWorkspace">เปิด Workspace</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Project Context & Summary Banner (Empty State) -->
+      <section class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-surface via-surface to-primary-container/30 border border-outline-variant p-6 md:p-7 flex flex-col lg:flex-row lg:items-center justify-between gap-6 shadow-sm">
+        <div class="pointer-events-none absolute -right-12 -top-12 w-56 h-56 rounded-full bg-orange-container/45 blur-2xl" aria-hidden="true"></div>
+        <div class="pointer-events-none absolute right-24 -bottom-16 w-48 h-48 rounded-full bg-primary-container/35 blur-2xl" aria-hidden="true"></div>
+
+        <div class="relative z-10 flex flex-col sm:flex-row sm:items-center gap-5 min-w-0">
+          <div class="relative shrink-0 self-start sm:self-center">
+            <div class="w-24 h-24 md:w-28 md:h-28 rounded-2xl bg-background border border-dashed border-outline-variant flex items-center justify-center text-on-surface-variant shadow-sm">
+              <span class="material-symbols-outlined text-[32px]">rate_review</span>
+            </div>
+            <span class="absolute -bottom-2 left-1/2 -translate-x-1/2 px-2.5 py-0.5 rounded-full bg-on-surface text-surface font-label text-[11px] shadow-sm whitespace-nowrap">v0.0</span>
+          </div>
+          <div class="flex flex-col gap-2 min-w-0">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm">
+                <span class="w-1.5 h-1.5 rounded-full bg-outline-variant"></span>
+                <span data-i18n="statusEmpty">ยังไม่มีโปรเจกต์</span>
+              </span>
+              <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">
+                <span class="material-symbols-outlined text-[13px]">auto_awesome</span>
+                <span data-i18n="aiContextReady">AI Ready</span>
+              </span>
+            </div>
+            <h1 class="font-headline text-headline-md md:text-headline-lg text-on-surface tracking-tight" data-design-text-token="headline-lg">Feedback &amp; Revision Hub</h1>
+            <p class="text-body-md text-on-surface-variant max-w-2xl" data-i18n="hubSubtitle">รวบรวมความเห็นจากชุมชน ให้ AI ช่วยสรุปเป็น Action Plan และติดตามการพัฒนาข้ามเวอร์ชัน</p>
+          </div>
+        </div>
+
+        <div class="relative z-10 grid grid-cols-3 rounded-2xl bg-background/95 border border-outline-variant divide-x divide-outline-variant shadow-sm shrink-0">
+          <div class="px-5 py-3.5 flex flex-col items-center justify-center text-center min-w-[92px]">
+            <div id="statTotal" class="font-headline text-headline-md text-on-surface leading-tight">0</div>
+            <div class="text-label-sm text-on-surface-variant mt-0.5" data-i18n="statFeedback">Feedback</div>
+          </div>
+          <div class="px-5 py-3.5 flex flex-col items-center justify-center text-center min-w-[92px]">
+            <div id="statResolved" class="font-headline text-headline-md text-on-surface leading-tight">0</div>
+            <div class="text-label-sm text-on-surface-variant mt-0.5" data-i18n="statResolved">แก้ไขแล้ว</div>
+          </div>
+          <div class="px-5 py-3.5 flex flex-col items-center justify-center text-center min-w-[92px]">
+            <div class="font-headline text-headline-md text-on-surface leading-tight">0</div>
+            <div class="text-label-sm text-on-surface-variant mt-0.5" data-i18n="statRevisions">เวอร์ชัน</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Revision Tracking Timeline -->
+      <section class="rounded-2xl bg-surface border border-outline-variant p-4 md:p-5 flex flex-col gap-3.5" aria-labelledby="revisionHeading">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-[18px] text-primary">history</span>
+            <h2 id="revisionHeading" class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg" data-i18n="revisionTitle">Revision Tracking</h2>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="revisionCountBadge" class="px-2.5 py-0.5 rounded-full bg-background border border-outline-variant text-label-sm text-on-surface-variant font-label">0 Versions</span>
+            <button type="button" onclick="document.getElementById(&#39;revisionForm&#39;).classList.toggle(&#39;hidden&#39;)" class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-primary text-on-primary font-label text-label-sm hover:opacity-90 transition-opacity">
+              <span class="material-symbols-outlined text-[14px]">add</span>
+              <span>Record Revision</span>
+            </button>
+          </div>
+        </div>
+
+        <form id="revisionForm" class="hidden rounded-xl bg-background border border-outline-variant p-4 flex flex-col gap-3">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <input id="revVersionInput" type="text" placeholder="Version (e.g. v1.1)" class="rounded-lg bg-surface border border-outline-variant text-body-sm text-on-surface px-3 py-2 focus:border-primary focus:ring-0">
+            <input id="revLinkInput" type="url" placeholder="Updated Link (optional)" class="sm:col-span-2 rounded-lg bg-surface border border-outline-variant text-body-sm text-on-surface px-3 py-2 focus:border-primary focus:ring-0">
+          </div>
+          <input id="revDescInput" type="text" placeholder="What improved in this revision based on feedback?" class="rounded-lg bg-surface border border-outline-variant text-body-sm text-on-surface px-3 py-2 focus:border-primary focus:ring-0">
+          <div class="flex justify-end gap-2">
+            <button type="button" onclick="document.getElementById(&#39;revisionForm&#39;).classList.add(&#39;hidden&#39;)" class="px-3 py-1.5 rounded-lg border border-outline-variant text-label-sm font-label text-on-surface-variant">ยกเลิก</button>
+            <button type="submit" class="px-4 py-1.5 rounded-lg bg-primary text-on-primary text-label-sm font-label hover:opacity-90">Save Revision</button>
+          </div>
+        </form>
+
+        <div class="rounded-xl bg-background border border-dashed border-outline-variant p-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left" id="revisionList">
+          <div class="flex items-center gap-3">
+            <span class="w-10 h-10 rounded-full bg-surface-container-low text-on-surface-variant flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]">commit</span>
+            </span>
+            <div>
+              <p class="font-title text-title-md text-on-surface" data-i18n="emptyRevTitle">ยังไม่มีประวัติเวอร์ชัน</p>
+              <p class="text-body-sm text-on-surface-variant" data-i18n="emptyRevDesc">เมื่อคุณสร้างโปรเจกต์และอัปเดตเวอร์ชันใหม่ ประวัติการพัฒนาจะแสดงที่นี่</p>
+            </div>
+          </div>
+          <a href="../create-project/CreateProject.html" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-surface border border-outline-variant font-label text-label-md text-on-surface hover:border-primary transition-colors shrink-0">
+            <span class="material-symbols-outlined text-[16px]">add</span>
+            <span data-i18n="createProjectBtn">สร้างโปรเจกต์</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Community Feedback & Management (Empty State) -->
+      <section class="w-full flex flex-col gap-4">
+        <div class="rounded-2xl bg-surface border border-outline-variant p-6 md:p-8 flex flex-col gap-6">
+          <!-- Header Row -->
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md" data-i18n="communityTitle">Community Feedback</h2>
+            <select id="feedbackDuration" aria-label="Filter by cycle" class="rounded-lg bg-background border border-outline-variant text-label-md font-label text-on-surface px-3.5 py-2 focus:border-primary focus:ring-0">
+              <option value="all">All Versions</option>
+            </select>
+          </div>
+
+          <!-- 3-Column Summary Metrics Row (Zeroed) -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 pb-6 border-b border-outline-variant">
+            <div class="flex flex-col gap-1">
+              <span class="text-label-md text-on-surface-variant" data-i18n="metricTotalLabel">Total Feedback</span>
+              <div class="flex items-center gap-2.5">
+                <span id="metricTotalCount" class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">0</span>
+                <span class="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label text-label-sm">—</span>
+              </div>
+              <span class="text-label-sm text-on-surface-variant" data-i18n="metricTotalSub">รอรับความเห็นแรกจากชุมชน</span>
+            </div>
+
+            <div class="flex flex-col gap-1 sm:border-l sm:border-outline-variant sm:pl-6">
+              <span class="text-label-md text-on-surface-variant" data-i18n="metricScoreLabel">Average Rating</span>
+              <div class="flex items-center gap-2.5">
+                <span class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">—</span>
+                <div class="flex items-center text-outline-variant" aria-label="No ratings yet">
+                  <span class="material-symbols-outlined text-[18px]">star</span>
+                  <span class="material-symbols-outlined text-[18px]">star</span>
+                  <span class="material-symbols-outlined text-[18px]">star</span>
+                  <span class="material-symbols-outlined text-[18px]">star</span>
+                  <span class="material-symbols-outlined text-[18px]">star</span>
+                </div>
+              </div>
+              <span class="text-label-sm text-on-surface-variant" data-i18n="metricScoreSub">ยังไม่มีคะแนนประเมิน</span>
+            </div>
+
+            <div class="flex flex-col gap-1.5 sm:border-l sm:border-outline-variant sm:pl-6 justify-center">
+              <div class="flex items-center gap-2.5 text-label-sm">
+                <span class="w-16 text-on-surface-variant shrink-0">Suggestion</span>
+                <div class="flex-1 h-2 rounded-full bg-surface-container-low overflow-hidden"><div id="barSuggestion" class="h-full rounded-full bg-primary w-0"></div></div>
+                <span id="countSuggestion" class="w-5 text-right text-on-surface font-label">0</span>
+              </div>
+              <div class="flex items-center gap-2.5 text-label-sm">
+                <span class="w-16 text-on-surface-variant shrink-0">Critique</span>
+                <div class="flex-1 h-2 rounded-full bg-surface-container-low overflow-hidden"><div id="barCritique" class="h-full rounded-full bg-secondary w-0"></div></div>
+                <span id="countCritique" class="w-5 text-right text-on-surface font-label">0</span>
+              </div>
+              <div class="flex items-center gap-2.5 text-label-sm">
+                <span class="w-16 text-on-surface-variant shrink-0">Question</span>
+                <div class="flex-1 h-2 rounded-full bg-surface-container-low overflow-hidden"><div id="barQuestion" class="h-full rounded-full bg-warning w-0"></div></div>
+                <span id="countQuestion" class="w-5 text-right text-on-surface font-label">0</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Compact Filter & Action Toolbar -->
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <div role="tablist" aria-label="Filter feedback by status" class="inline-flex items-center gap-1 p-1 rounded-lg bg-background border border-outline-variant">
+                <button type="button" data-status-filter="all" role="tab" aria-selected="true" class="status-tab px-3 py-1 rounded-md bg-surface text-on-surface shadow-sm font-label text-label-md transition-colors">All</button>
+                <button type="button" data-status-filter="open" role="tab" aria-selected="false" class="status-tab px-3 py-1 rounded-md text-on-surface-variant hover:text-on-surface font-label text-label-md transition-colors">Open</button>
+                <button type="button" data-status-filter="in-progress" role="tab" aria-selected="false" class="status-tab px-3 py-1 rounded-md text-on-surface-variant hover:text-on-surface font-label text-label-md transition-colors">In Progress</button>
+                <button type="button" data-status-filter="resolved" role="tab" aria-selected="false" class="status-tab px-3 py-1 rounded-md text-on-surface-variant hover:text-on-surface font-label text-label-md transition-colors">Resolved</button>
+              </div>
+              <div class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-background border border-outline-variant focus-within:border-primary transition-colors">
+                <span class="material-symbols-outlined text-[16px] text-on-surface-variant">search</span>
+                <input id="feedbackSearch" type="search" placeholder="ค้นหา Feedback..." class="w-40 sm:w-48 bg-transparent border-0 focus:ring-0 p-0 text-body-sm text-on-surface placeholder:text-on-surface-variant">
+              </div>
+            </div>
+
+            <button type="button" onclick="document.getElementById(&#39;feedbackForm&#39;).classList.toggle(&#39;hidden&#39;)" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-primary text-on-primary font-label text-label-md hover:opacity-90 transition-opacity">
+              <span class="material-symbols-outlined text-[16px]">add_comment</span>
+              <span data-i18n="postBtn">ส่ง Feedback</span>
+            </button>
+          </div>
+
+          <!-- Collapsible Post New Feedback Composer -->
+          <form id="feedbackForm" class="hidden rounded-xl bg-background border border-outline-variant p-4 flex flex-col gap-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="font-label text-label-md text-on-surface" data-i18n="composerLabel">แสดงความคิดเห็นเพื่อช่วยพัฒนาโปรเจกต์</span>
+              <select id="newFeedbackType" aria-label="Feedback category" class="rounded-full bg-surface border border-outline-variant text-label-md font-label text-on-surface px-3 py-1 focus:border-primary focus:ring-0">
+                <option value="suggestion">Suggestion • ข้อเสนอแนะ</option>
+                <option value="critique">Critique • จุดที่ควรปรับ</option>
+                <option value="question">Question • คำถาม</option>
+              </select>
+            </div>
+            <textarea id="newFeedbackText" rows="2" placeholder="พิมพ์ข้อเสนอแนะที่ชัดเจนและนำไปต่อยอดได้..." class="w-full rounded-lg bg-surface-container-low border border-outline-variant text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-0"></textarea>
+            <div class="flex justify-end gap-2">
+              <button type="button" onclick="document.getElementById(&#39;feedbackForm&#39;).classList.add(&#39;hidden&#39;)" class="px-3.5 py-1.5 rounded-lg border border-outline-variant text-label-md font-label text-on-surface-variant hover:text-on-surface">ยกเลิก</button>
+              <button type="submit" class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-lg bg-primary text-on-primary font-label text-label-md hover:opacity-90 transition-opacity">
+                <span data-i18n="postBtn">ส่ง Feedback</span>
+              </button>
+            </div>
+          </form>
+
+          <!-- Feedback Rows Container -->
+          <div id="feedbackFeed" class="flex flex-col divide-y divide-outline-variant">
+            <!-- Empty state or rows rendered by JS -->
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Compact Floating AI Feedback Assistant Chat (Empty State) -->
+    <div class="fixed bottom-20 md:bottom-6 right-4 md:right-6 z-40 flex flex-col items-end gap-3">
+      <div id="aiAssistantDrawer" class="hidden w-[340px] sm:w-[380px] rounded-2xl bg-surface border border-outline-variant shadow-2xl overflow-hidden flex flex-col">
+        <!-- AI Header -->
+        <div class="px-4 py-3 bg-on-surface text-surface flex items-center justify-between gap-2.5">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAm9yDNnCN4U_Kq1tbO6uYCS9X7ZUuChKLqd6M_BQF-O90gIhxXy3_Cig6y-0espKN_5LDz5jZMsUSIR1OWcLC0ikphXkurcO3WXduyHrsubZCZTV3PWj7-hWGiQiWMiHlHo49Z1jQrgBVruyOpis1P0dMiQN4DPJmwiqgpHsLPUB-Y01r4EcEDfycF7wynQ4mauQ7Tv8Z0usaAp67DBuAlINKMdVaj5kW4QVg_UIdPtdAH9AWN1ZAjKU0q_gNXf2me8A" alt="COLLABORA AI Mascot" class="w-8 h-8 rounded-full object-contain bg-surface/15 p-0.5 shrink-0" data-stitch-original-src="352ac53e923ffee3===../../images/feature_feedback_mascot.png">
+            <div class="min-w-0">
+              <h2 class="font-title text-title-md text-surface truncate" data-design-text-token="title-md">AI Feedback Assistant</h2>
+              <p class="text-[11px] text-surface/75 truncate" data-i18n="aiMemoryBadge">พร้อมจำบริบทโปรเจกต์ของคุณ</p>
+            </div>
+          </div>
+          <button type="button" onclick="document.getElementById(&#39;aiAssistantDrawer&#39;).classList.add(&#39;hidden&#39;)" aria-label="Close AI Assistant" class="p-1 rounded-full hover:bg-surface/15 shrink-0">
+            <span class="material-symbols-outlined text-[16px]">close</span>
+          </button>
+        </div>
+
+        <div class="p-3.5 flex flex-col gap-3 bg-background">
+          <!-- Compact Persistent Memory Pill -->
+          <div class="rounded-xl bg-primary-container/50 border border-outline-variant p-2.5 flex items-start gap-2">
+            <span class="material-symbols-outlined text-[16px] text-on-primary-container mt-0.5 shrink-0">psychology</span>
+            <p class="text-label-sm text-on-primary-container leading-snug" data-i18n="memoryBody">
+              ยังไม่มีบริบทโปรเจกต์ — เมื่อคุณเริ่มเพิ่มโปรเจกต์และ Feedback ฉันจะช่วยจำเป้าหมายและสรุปประเด็นสำคัญให้
+            </p>
+          </div>
+
+          <!-- Compact Action Plan -->
+          <details class="rounded-xl bg-surface border border-outline-variant p-2.5">
+            <summary class="flex items-center justify-between cursor-pointer list-none font-label text-label-md text-on-surface">
+              <span data-i18n="actionPlanTitle">Action Plan ที่ AI สรุปให้</span>
+              <span id="actionCount" class="px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant text-label-sm">0 items</span>
+            </summary>
+            <div id="actionChecklist" class="mt-2.5 flex flex-col gap-1.5">
+              <p id="emptyActionHint" class="text-label-sm text-on-surface-variant py-1" data-i18n="emptyActionHint">ยังไม่มี Action Item — กด + Convert to Action จาก Feedback เพื่อเพิ่มที่นี่</p>
+            </div>
+          </details>
+
+          <!-- Chat Messages -->
+          <div id="aiChatMessages" class="flex flex-col gap-2 max-h-40 overflow-y-auto pr-1">
+            <div class="rounded-xl bg-surface border border-outline-variant p-2.5 text-body-sm text-on-surface">
+              <span class="font-label text-label-sm text-primary block mb-0.5">AI Assistant</span>
+              <span data-i18n="aiWelcome">เมื่อมี Feedback เข้ามา ฉันพร้อมช่วยสรุปและจัดทำ Action Plan ให้ทันทีครับ</span>
+            </div>
+          </div>
+
+          <!-- Quick Prompts -->
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" data-ai-prompt="summarize" class="ai-prompt-btn px-2.5 py-1 rounded-full bg-surface border border-outline-variant text-label-sm font-label text-on-surface hover:border-primary transition-colors" data-i18n="promptSummarize">สรุป Feedback</button>
+            <button type="button" data-ai-prompt="next" class="ai-prompt-btn px-2.5 py-1 rounded-full bg-surface border border-outline-variant text-label-sm font-label text-on-surface hover:border-primary transition-colors" data-i18n="promptNext">วางแผนพัฒนา</button>
+          </div>
+
+          <!-- Chat Input -->
+          <form id="aiChatForm" class="flex items-center gap-2 bg-surface border border-outline-variant rounded-full px-3 py-1.5">
+            <input id="aiChatInput" type="text" placeholder="ถาม AI เกี่ยวกับ Feedback ของคุณ..." class="flex-1 bg-transparent border-0 focus:ring-0 p-0 text-body-sm text-on-surface placeholder:text-on-surface-variant">
+            <button type="submit" aria-label="Send message to AI" class="w-7 h-7 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0 hover:opacity-90">
+              <span class="material-symbols-outlined text-[15px]">send</span>
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Floating AI Mascot Toggle -->
+      <button type="button" onclick="document.getElementById(&#39;aiAssistantDrawer&#39;).classList.toggle(&#39;hidden&#39;)" aria-label="AI Feedback Assistant" class="group relative flex items-center justify-center p-0 bg-transparent border-0 rounded-full cursor-pointer transition-transform duration-300 hover:-translate-y-1.5 hover:scale-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrAm9yDNnCN4U_Kq1tbO6uYCS9X7ZUuChKLqd6M_BQF-O90gIhxXy3_Cig6y-0espKN_5LDz5jZMsUSIR1OWcLC0ikphXkurcO3WXduyHrsubZCZTV3PWj7-hWGiQiWMiHlHo49Z1jQrgBVruyOpis1P0dMiQN4DPJmwiqgpHsLPUB-Y01r4EcEDfycF7wynQ4mauQ7Tv8Z0usaAp67DBuAlINKMdVaj5kW4QVg_UIdPtdAH9AWN1ZAjKU0q_gNXf2me8A" alt="COLLABORA AI Mascot" class="w-16 h-16 md:w-20 md:h-20 object-contain drop-shadow-[0_12px_22px_rgba(32,26,25,0.24)]" data-stitch-original-src="352ac53e923ffee3===../../images/feature_feedback_mascot.png">
+      </button>
+    </div>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-surface border-t border-outline-variant px-2 py-2 grid grid-cols-5 items-center" aria-label="Mobile navigation">
+      <a href="../explore-dashboard/ExploreDashboard.html" class="flex flex-col items-center gap-0.5 text-on-surface-variant">
+        <span class="material-symbols-outlined text-[22px]">explore</span>
+        <span class="font-label text-label-md">Explore</span>
+      </a>
+      <a href="../my-projects/MyProjects.html" class="flex flex-col items-center gap-0.5 text-on-surface-variant">
+        <span class="material-symbols-outlined text-[22px]">folder_special</span>
+        <span class="font-label text-label-md">My Projects</span>
+      </a>
+      <a href="../create-project/CreateProject.html" class="flex flex-col items-center gap-0.5 text-primary">
+        <span class="material-symbols-outlined text-[26px]">add_circle</span>
+        <span class="font-label text-label-md">Create</span>
+      </a>
+      <a href="../project-workspace/ProjectWorkspace.html" class="flex flex-col items-center gap-0.5 text-on-surface-variant">
+        <span class="material-symbols-outlined text-[22px]">workspaces</span>
+        <span class="font-label text-label-md">Workspace</span>
+      </a>
+      <a href="../user-profile/UserProfile.html" class="flex flex-col items-center gap-0.5 text-on-surface-variant">
+        <span class="material-symbols-outlined text-[22px]">person</span>
+        <span class="font-label text-label-md">Profile</span>
+      </a>
+    </nav>
+  </div>
+
+  <script data-stitch-original-script="352ac53e923ffee3===../../images/feature_feedback_mascot.png|||acfa0f0a7c41d8eb===../../images/avatar_arin.jpg">
+    (function () {
+      var feedbackItems = [];
+
+      var activeStatus = 'all';
+      var activeType = 'all';
+      var activeVersion = 'all';
+      var searchQuery = '';
+      var currentLang = 'th';
+
+      try {
+        var savedLang = localStorage.getItem('collabora_lang');
+        if (savedLang === 'en' || savedLang === 'th') currentLang = savedLang;
+      } catch (e) {}
+
+      var i18n = {
+        th: {
+          backToProject: 'กลับไปหน้ารายละเอียดโปรเจกต์',
+          openWorkspace: 'เปิด Workspace',
+          statusEmpty: 'ยังไม่มีโปรเจกต์',
+          aiContextReady: 'AI Ready',
+          hubSubtitle: 'รวบรวมความเห็นจากชุมชน ให้ AI ช่วยสรุปเป็น Action Plan และติดตามการพัฒนาข้ามเวอร์ชัน',
+          statFeedback: 'Feedback',
+          statResolved: 'แก้ไขแล้ว',
+          statRevisions: 'เวอร์ชัน',
+          revisionTitle: 'Revision Tracking',
+          emptyRevTitle: 'ยังไม่มีประวัติเวอร์ชัน',
+          emptyRevDesc: 'เมื่อคุณสร้างโปรเจกต์และอัปเดตเวอร์ชันใหม่ ประวัติการพัฒนาจะแสดงที่นี่',
+          createProjectBtn: 'สร้างโปรเจกต์',
+          communityTitle: 'Community Feedback',
+          metricTotalLabel: 'Total Feedback',
+          metricTotalSub: 'รอรับความเห็นแรกจากชุมชน',
+          metricScoreLabel: 'Average Rating',
+          metricScoreSub: 'ยังไม่มีคะแนนประเมิน',
+          composerLabel: 'แสดงความคิดเห็นเพื่อช่วยพัฒนาโปรเจกต์',
+          postBtn: 'ส่ง Feedback',
+          aiMemoryBadge: 'พร้อมจำบริบทโปรเจกต์ของคุณ',
+          memoryBody: 'ยังไม่มีบริบทโปรเจกต์ — เมื่อคุณเริ่มเพิ่มโปรเจกต์และ Feedback ฉันจะช่วยจำเป้าหมายและสรุปประเด็นสำคัญให้',
+          actionPlanTitle: 'Action Plan ที่ AI สรุปให้',
+          emptyActionHint: 'ยังไม่มี Action Item — กด + Convert to Action จาก Feedback เพื่อเพิ่มที่นี่',
+          aiWelcome: 'เมื่อมี Feedback เข้ามา ฉันพร้อมช่วยสรุปและจัดทำ Action Plan ให้ทันทีครับ',
+          promptSummarize: 'สรุป Feedback',
+          promptNext: 'วางแผนพัฒนา'
+        },
+        en: {
+          backToProject: 'Back to Project Detail',
+          openWorkspace: 'Open Workspace',
+          statusEmpty: 'No Active Project',
+          aiContextReady: 'AI Ready',
+          hubSubtitle: 'Collect community critiques, turn them into an AI action plan, and track revisions across versions.',
+          statFeedback: 'Feedback',
+          statResolved: 'Resolved',
+          statRevisions: 'Revisions',
+          revisionTitle: 'Revision Tracking',
+          emptyRevTitle: 'No version history yet',
+          emptyRevDesc: 'Once you create a project and ship updates, your version timeline will appear here.',
+          createProjectBtn: 'Create Project',
+          communityTitle: 'Community Feedback',
+          metricTotalLabel: 'Total Feedback',
+          metricTotalSub: 'Waiting for first community feedback',
+          metricScoreLabel: 'Average Rating',
+          metricScoreSub: 'No ratings yet',
+          composerLabel: 'Share constructive feedback to help iterate',
+          postBtn: 'Post Feedback',
+          aiMemoryBadge: 'Ready to learn your project context',
+          memoryBody: 'No project context yet — once you start adding projects and feedback, I will remember goals and summarize key insights.',
+          actionPlanTitle: 'AI-Synthesized Action Plan',
+          emptyActionHint: 'No action items yet — click + Convert to Action on any feedback to add it here.',
+          aiWelcome: 'Once feedback arrives, I am ready to summarize insights and build your action plan.',
+          promptSummarize: 'Summarize Feedback',
+          promptNext: 'Plan Next Steps'
+        }
+      };
+
+      function typeBadge(type) {
+        if (type === 'critique') return '<span class="px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">Critique</span>';
+        if (type === 'question') return '<span class="px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Question</span>';
+        return '<span class="px-2.5 py-0.5 rounded-full bg-orange-container text-on-orange-container font-label text-label-sm">Suggestion</span>';
+      }
+
+      function statusPillClass(status) {
+        if (status === 'resolved') return 'bg-success-container text-on-success-container';
+        if (status === 'in-progress') return 'bg-yellow-container text-on-yellow-container';
+        return 'bg-surface-container text-on-surface';
+      }
+
+      function renderFeedback() {
+        var container = document.getElementById('feedbackFeed');
+        var q = searchQuery.trim().toLowerCase();
+        var filtered = feedbackItems.filter(function (item) {
+          var matchStatus = activeStatus === 'all' || item.status === activeStatus;
+          var matchType = activeType === 'all' || item.type === activeType;
+          var matchVersion = activeVersion === 'all' || item.version === activeVersion;
+          var matchQuery = !q || item.text.toLowerCase().indexOf(q) !== -1 || item.author.toLowerCase().indexOf(q) !== -1 || (item.target && item.target.toLowerCase().indexOf(q) !== -1);
+          return matchStatus && matchType && matchVersion && matchQuery;
+        });
+
+        var total = feedbackItems.length;
+        var resolved = feedbackItems.filter(function (i) { return i.status === 'resolved'; }).length;
+        var sugCount = feedbackItems.filter(function (i) { return i.type === 'suggestion'; }).length;
+        var criCount = feedbackItems.filter(function (i) { return i.type === 'critique'; }).length;
+        var queCount = feedbackItems.filter(function (i) { return i.type === 'question'; }).length;
+
+        document.getElementById('statTotal').textContent = total;
+        document.getElementById('statResolved').textContent = resolved;
+        var metricTotal = document.getElementById('metricTotalCount');
+        if (metricTotal) metricTotal.textContent = total;
+        var cSug = document.getElementById('countSuggestion');
+        var cCri = document.getElementById('countCritique');
+        var cQue = document.getElementById('countQuestion');
+        if (cSug) cSug.textContent = sugCount;
+        if (cCri) cCri.textContent = criCount;
+        if (cQue) cQue.textContent = queCount;
+        var bSug = document.getElementById('barSuggestion');
+        var bCri = document.getElementById('barCritique');
+        var bQue = document.getElementById('barQuestion');
+        if (bSug) bSug.style.width = total ? Math.round((sugCount / total) * 100) + '%' : '0%';
+        if (bCri) bCri.style.width = total ? Math.round((criCount / total) * 100) + '%' : '0%';
+        if (bQue) bQue.style.width = total ? Math.round((queCount / total) * 100) + '%' : '0%';
+
+        if (!filtered.length) {
+          var emptyTitle = currentLang === 'th' ? 'ยังไม่มี Feedback ในตอนนี้' : 'No feedback yet';
+          var emptySub = currentLang === 'th'
+            ? 'เริ่มส่ง Feedback แรกเพื่อเก็บความเห็นจากทีมและให้ AI ช่วยสรุปเป็น Action Plan'
+            : 'Post the first feedback item to gather team insights and generate an AI action plan.';
+          var emptyBtn = currentLang === 'th' ? 'ส่ง Feedback แรก' : 'Add First Feedback';
+          container.innerHTML =
+            '<div class="rounded-2xl bg-background border border-dashed border-outline-variant p-8 text-center flex flex-col items-center justify-center gap-3">' +
+              '<img src="https://lh3.googleusercontent.com/aida/ALJJyrAm9yDNnCN4U_Kq1tbO6uYCS9X7ZUuChKLqd6M_BQF-O90gIhxXy3_Cig6y-0espKN_5LDz5jZMsUSIR1OWcLC0ikphXkurcO3WXduyHrsubZCZTV3PWj7-hWGiQiWMiHlHo49Z1jQrgBVruyOpis1P0dMiQN4DPJmwiqgpHsLPUB-Y01r4EcEDfycF7wynQ4mauQ7Tv8Z0usaAp67DBuAlINKMdVaj5kW4QVg_UIdPtdAH9AWN1ZAjKU0q_gNXf2me8A" alt="COLLABORA Feedback Mascot" class="h-24 w-auto object-contain drop-shadow-[0_10px_16px_rgba(32,26,25,0.16)]">' +
+              '<div class="flex flex-col gap-1 max-w-md">' +
+                '<h3 class="font-title text-title-lg text-on-surface">' + emptyTitle + '</h3>' +
+                '<p class="text-body-sm text-on-surface-variant">' + emptySub + '</p>' +
+              '</div>' +
+              '<button type="button" onclick="document.getElementById(\'feedbackForm\').classList.remove(\'hidden\');document.getElementById(\'newFeedbackText\').focus();" class="mt-1 inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-primary text-on-primary font-label text-label-md hover:opacity-90 transition-opacity">' +
+                '<span class="material-symbols-outlined text-[16px]">add_comment</span>' +
+                '<span>' + emptyBtn + '</span>' +
+              '</button>' +
+            '</div>';
+          return;
+        }
+
+        container.innerHTML = filtered.map(function (item) {
+          return (
+            '<article class="py-6 first:pt-2 last:pb-1 flex flex-col sm:flex-row gap-4 sm:gap-8 items-start">' +
+              '<div class="sm:w-52 shrink-0 flex items-start gap-3.5">' +
+                '<img src="' + item.avatar + '" alt="' + item.author + '" class="w-12 h-12 rounded-lg object-cover border border-outline-variant shrink-0">' +
+                '<div class="min-w-0 flex flex-col gap-0.5">' +
+                  '<div class="font-title text-title-md text-on-surface truncate">' + item.author + '</div>' +
+                  '<div class="text-label-sm text-on-surface-variant">Role: <span class="text-on-surface font-label">' + item.role + '</span></div>' +
+                  '<div class="text-label-sm text-on-surface-variant">Helpful: <span class="text-on-surface font-label">' + item.votes + '</span></div>' +
+                '</div>' +
+              '</div>' +
+              '<div class="flex-1 min-w-0 flex flex-col gap-2.5 w-full">' +
+                '<div class="flex flex-wrap items-center justify-between gap-2">' +
+                  '<div class="flex flex-wrap items-center gap-2">' +
+                    typeBadge(item.type) +
+                    '<span class="text-label-sm text-on-surface-variant">' + (item.target || 'v2.4') + ' · ' + item.time + '</span>' +
+                  '</div>' +
+                  '<select data-status-id="' + item.id + '" aria-label="Feedback status" class="status-select rounded-full border-0 text-label-sm font-label px-2.5 py-1 cursor-pointer focus:ring-0 ' + statusPillClass(item.status) + '">' +
+                    '<option value="open"' + (item.status === 'open' ? ' selected' : '') + '>Open</option>' +
+                    '<option value="in-progress"' + (item.status === 'in-progress' ? ' selected' : '') + '>In Progress</option>' +
+                    '<option value="resolved"' + (item.status === 'resolved' ? ' selected' : '') + '>Resolved</option>' +
+                  '</select>' +
+                '</div>' +
+                '<p class="text-body-md text-on-surface leading-relaxed max-w-3xl">' + item.text + '</p>' +
+                '<div class="flex flex-wrap items-center gap-2 pt-1">' +
+                  '<button type="button" data-convert-id="' + item.id + '" class="convert-btn inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-background border border-outline-variant text-on-surface font-label text-label-sm hover:border-primary transition-colors">' +
+                    '<span class="material-symbols-outlined text-[15px] text-primary">auto_awesome</span>' +
+                    '<span>+ Convert to Action</span>' +
+                  '</button>' +
+                  '<button type="button" data-vote-id="' + item.id + '" aria-label="Helpful" class="vote-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg ' + (item.voted ? 'bg-primary text-on-primary' : 'bg-background border border-outline-variant text-on-surface-variant hover:text-on-surface') + ' font-label text-label-sm transition-colors">' +
+                    '<span class="material-symbols-outlined text-[15px]">favorite</span>' +
+                    '<span>' + item.votes + '</span>' +
+                  '</button>' +
+                '</div>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join('');
+      }
+
+      var activeProject = null;
+      try {
+        var u = JSON.parse(localStorage.getItem('collabora_user') || '{}');
+        if (u.name) {
+          document.querySelectorAll('header a[href*="UserProfile"] span.font-label').forEach(function (el) {
+            el.textContent = u.name;
+          });
+        }
+        var projects = JSON.parse(localStorage.getItem('collabora_projects') || '[]');
+        var activeId = localStorage.getItem('collabora_active_project_id');
+        activeProject = projects.find(function (p) { return p.id === activeId; }) || projects[0] || null;
+        if (activeProject) {
+          feedbackItems = activeProject.feedbacks || [];
+          var verBadge = document.querySelector('main section span.bg-on-surface');
+          if (verBadge) verBadge.textContent = activeProject.version || 'v1.0';
+          var statusText = document.querySelector('[data-i18n="statusEmpty"]');
+          if (statusText) statusText.textContent = activeProject.title;
+        }
+      } catch (e) {}
+
+      function persistFeedbacks() {
+        if (!activeProject) return;
+        try {
+          var all = JSON.parse(localStorage.getItem('collabora_projects') || '[]');
+          var target = all.find(function (p) { return p.id === activeProject.id; });
+          if (target) {
+            target.feedbacks = feedbackItems;
+            localStorage.setItem('collabora_projects', JSON.stringify(all));
+          }
+        } catch (e) {}
+      }
+
+      document.getElementById('feedbackFeed').addEventListener('change', function (e) {
+        if (e.target.classList.contains('status-select')) {
+          var id = Number(e.target.getAttribute('data-status-id'));
+          var item = feedbackItems.find(function (f) { return f.id === id; });
+          if (item) {
+            item.status = e.target.value;
+            persistFeedbacks();
+            renderFeedback();
+          }
+        }
+      });
+
+      document.getElementById('feedbackFeed').addEventListener('click', function (e) {
+        var voteBtn = e.target.closest('.vote-btn');
+        if (voteBtn) {
+          var id = Number(voteBtn.getAttribute('data-vote-id'));
+          var item = feedbackItems.find(function (f) { return f.id === id; });
+          if (item) {
+            item.voted = !item.voted;
+            item.votes += item.voted ? 1 : -1;
+            persistFeedbacks();
+            renderFeedback();
+          }
+          return;
+        }
+        var convBtn = e.target.closest('.convert-btn');
+        if (convBtn) {
+          var cid = Number(convBtn.getAttribute('data-convert-id'));
+          var citem = feedbackItems.find(function (f) { return f.id === cid; });
+          if (citem) {
+            var list = document.getElementById('actionChecklist');
+            var emptyHint = document.getElementById('emptyActionHint');
+            if (emptyHint) emptyHint.remove();
+            var label = document.createElement('label');
+            label.className = 'flex items-start gap-2.5 p-3 rounded-xl bg-background border border-primary/40 cursor-pointer';
+            label.innerHTML = '<input type="checkbox" class="mt-0.5 rounded text-primary focus:ring-0 border-outline-variant"><div class="flex-1"><p class="text-body-sm text-on-surface font-medium">' + citem.text.slice(0, 68) + '</p><span class="text-label-sm text-primary">Added from ' + citem.author + '</span></div>';
+            list.prepend(label);
+            document.getElementById('actionCount').textContent = list.querySelectorAll('label').length + ' items';
+            if (activeProject) {
+              try {
+                var all = JSON.parse(localStorage.getItem('collabora_projects') || '[]');
+                var target = all.find(function (p) { return p.id === activeProject.id; });
+                if (target) {
+                  target.tasks = target.tasks || [];
+                  target.tasks.unshift({ id: 'task_' + Date.now(), title: citem.text.slice(0, 80), status: 'todo', source: 'Feedback Hub' });
+                  localStorage.setItem('collabora_projects', JSON.stringify(all));
+                }
+              } catch (err) {}
+            }
+          }
+        }
+      });
+
+      document.querySelectorAll('.status-tab').forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          activeStatus = tab.getAttribute('data-status-filter');
+          document.querySelectorAll('.status-tab').forEach(function (t) {
+            t.setAttribute('aria-selected', 'false');
+            t.className = 'status-tab px-3 py-1.5 rounded-sm text-on-surface-variant hover:text-on-surface font-label text-label-md transition-colors';
+          });
+          tab.setAttribute('aria-selected', 'true');
+          tab.className = 'status-tab px-3 py-1.5 rounded-sm bg-surface text-on-surface shadow-sm font-label text-label-md transition-colors';
+          renderFeedback();
+        });
+      });
+
+      document.querySelectorAll('.type-chip').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          activeType = chip.getAttribute('data-type-filter');
+          document.querySelectorAll('.type-chip').forEach(function (c) {
+            c.className = 'type-chip px-3.5 py-1.5 rounded-full bg-background border border-outline-variant text-on-surface-variant hover:text-on-surface font-label text-label-md transition-colors';
+          });
+          chip.className = 'type-chip px-3.5 py-1.5 rounded-full bg-primary text-on-primary font-label text-label-md transition-colors';
+          renderFeedback();
+        });
+      });
+
+      document.getElementById('feedbackForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var textEl = document.getElementById('newFeedbackText');
+        var val = textEl.value.trim();
+        if (!val) return;
+        var authorName = 'You';
+        try {
+          var u = JSON.parse(localStorage.getItem('collabora_user') || '{}');
+          if (u.name) authorName = u.name;
+        } catch (err) {}
+        feedbackItems.unshift({
+          id: Date.now(),
+          author: authorName,
+          role: 'Creator',
+          avatar: 'https://lh3.googleusercontent.com/aida/ALJJyrCTe7--ojmqszGVUTThrgGHu4spkZxzj2OpURSpQ20W7Wjlj0XYTWjILFUd-UaUgWS0PdSJAWH60v01d7eI_VrXU8kiSwYbb2oi3pS6efuITA2TjRzXViMO5IMW0VB0pM1JDz0fV4UuDTNQlE6jJE8jMCAEZY_dpVe5jXs1GyWpRTk_oV8dq__93eeLBECNT3evH-bSfatO95zvZknHf69yT-lfpKyF07t0kEIfMEA9twhH2oM',
+          type: document.getElementById('newFeedbackType').value,
+          status: 'open',
+          votes: 1,
+          voted: true,
+          time: 'Just now',
+          target: activeProject ? (activeProject.version || 'v1.0') : 'v1.0',
+          text: val
+        });
+        textEl.value = '';
+        persistFeedbacks();
+        renderFeedback();
+      });
+
+      function appendAiReply(userText, botText) {
+        var box = document.getElementById('aiChatMessages');
+        if (userText) {
+          var u = document.createElement('div');
+          u.className = 'rounded-xl bg-primary text-on-primary p-3 text-body-sm self-end max-w-[85%]';
+          u.textContent = userText;
+          box.appendChild(u);
+        }
+        var b = document.createElement('div');
+        b.className = 'rounded-xl bg-surface-container-low p-3 text-body-sm text-on-surface';
+        b.innerHTML = '<span class="font-label text-label-sm text-primary block mb-1">AI Assistant</span>' + botText;
+        box.appendChild(b);
+        box.scrollTop = box.scrollHeight;
+      }
+
+      function renderRevisions() {
+        var revList = document.getElementById('revisionList');
+        var revBadge = document.getElementById('revisionCountBadge');
+        var revs = (activeProject && activeProject.revisions) ? activeProject.revisions : [];
+        if (revBadge) revBadge.textContent = revs.length + ' Versions';
+        if (!revList || revs.length === 0) return;
+        revList.className = 'flex flex-col gap-2.5';
+        revList.innerHTML = revs.map(function (r) {
+          return '<div class="rounded-xl bg-background border border-outline-variant p-3.5 flex flex-wrap items-center justify-between gap-3">' +
+            '<div class="flex items-center gap-3 min-w-0">' +
+              '<span class="px-2.5 py-0.5 rounded-full bg-on-surface text-surface font-label text-label-sm shrink-0">' + (r.version || 'v1.0') + '</span>' +
+              '<div class="min-w-0">' +
+                '<p class="text-body-sm font-medium text-on-surface truncate">' + (r.notes || r.description || 'Updated project') + '</p>' +
+                (r.link ? '<a href="' + r.link + '" target="_blank" rel="noopener" class="text-label-sm text-primary hover:underline">' + r.link + '</a>' : '') +
+              '</div>' +
+            '</div>' +
+            '<span class="text-label-sm text-on-surface-variant shrink-0">' + (r.date || 'Recent') + '</span>' +
+          '</div>';
+        }).join('');
+      }
+
+      var revForm = document.getElementById('revisionForm');
+      if (revForm) {
+        revForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var ver = (document.getElementById('revVersionInput').value || '').trim() || 'v1.1';
+          var desc = (document.getElementById('revDescInput').value || '').trim();
+          var link = (document.getElementById('revLinkInput').value || '').trim();
+          if (!desc || !activeProject) return;
+          try {
+            var all = JSON.parse(localStorage.getItem('collabora_projects') || '[]');
+            var target = all.find(function (p) { return p.id === activeProject.id; });
+            if (target) {
+              target.revisions = target.revisions || [];
+              target.revisions.unshift({ version: ver, notes: desc, link: link, date: new Date().toLocaleDateString() });
+              target.version = ver;
+              localStorage.setItem('collabora_projects', JSON.stringify(all));
+              activeProject = target;
+              var verBadge = document.querySelector('main section span.bg-on-surface');
+              if (verBadge) verBadge.textContent = ver;
+              renderRevisions();
+            }
+          } catch (err) {}
+          revForm.reset();
+          revForm.classList.add('hidden');
+        });
+      }
+
+      renderRevisions();
+
+      document.querySelectorAll('.ai-prompt-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var key = btn.getAttribute('data-ai-prompt');
+          var projName = activeProject ? activeProject.title : 'โปรเจกต์ของคุณ';
+          var count = feedbackItems.length;
+          var disclaimer = '<span class="block mt-1.5 text-[11px] text-on-surface-variant italic">* ข้อเสนอแนะจาก AI อ้างอิงจากบริบทโปรเจกต์และ Feedback ต้นทาง โปรดตรวจสอบก่อนสร้าง Action Item</span>';
+          if (key === 'summarize') {
+            if (!count) {
+              appendAiReply(btn.textContent, 'ยังไม่มี Feedback สำหรับ ' + projName + ' — เมื่อมีข้อเสนอแนะเข้ามา ฉันจะจัดหมวดหมู่และสรุปประเด็นสำคัญให้ทันที' + disclaimer);
+            } else {
+              var top = feedbackItems.slice(0, 2).map(function (f) { return '• ' + f.author + ': "' + f.text.slice(0, 60) + '"'; }).join('<br>');
+              appendAiReply(btn.textContent, 'สรุป ' + count + ' Feedback ของ ' + projName + ':<br>' + top + disclaimer);
+            }
+          } else if (key === 'next') {
+            appendAiReply(btn.textContent, 'แผนพัฒนา ' + projName + ': แนะนำให้เลือก Feedback ที่สำคัญที่สุด 1–2 ข้อ กด "+ Convert to Action" เพื่อส่งเข้า Task Board จากนั้นบันทึก Revision ใหม่หลังปรับปรุงเสร็จ' + disclaimer);
+          } else {
+            appendAiReply(btn.textContent, 'วิเคราะห์บริบท ' + projName + ': พร้อมช่วยจัดลำดับความสำคัญของ Action Items และติดตามพัฒนาการข้ามเวอร์ชัน' + disclaimer);
+          }
+        });
+      });
+
+      document.getElementById('aiChatForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var inp = document.getElementById('aiChatInput');
+        var q = inp.value.trim();
+        if (!q) return;
+        inp.value = '';
+        var projName = activeProject ? activeProject.title : 'โปรเจกต์ของคุณ';
+        appendAiReply(q, 'อ้างอิงจากบริบท ' + projName + ' (' + feedbackItems.length + ' Feedback): แนะนำให้แปลงประเด็นที่ซ้ำกันเป็น Action Item บน Task Board และบันทึก Revision หลังอัปเดตครับ <span class="block mt-1 text-[11px] text-on-surface-variant italic">* AI Suggestion เป็นข้อเสนอแนะเบื้องต้น ไม่ใช่คำแนะนำจากผู้เชี่ยวชาญ</span>');
+      });
+
+      function applyLang(lang) {
+        currentLang = lang;
+        try { localStorage.setItem('collabora_lang', lang); } catch (e) {}
+        document.querySelectorAll('#langSwitcher button').forEach(function (b) {
+          var active = b.getAttribute('data-lang') === lang;
+          b.className = active
+            ? 'px-2 py-0.5 rounded-full text-[11px] font-label bg-surface text-on-surface transition-colors'
+            : 'px-2 py-0.5 rounded-full text-[11px] font-label text-surface/80 hover:text-surface transition-colors';
+        });
+        var dict = i18n[lang] || i18n.th;
+        document.querySelectorAll('[data-i18n]').forEach(function (el) {
+          var k = el.getAttribute('data-i18n');
+          if (dict[k]) el.textContent = dict[k];
+        });
+      }
+
+      document.querySelectorAll('#langSwitcher button').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          applyLang(btn.getAttribute('data-lang'));
+        });
+      });
+
+      var searchEl = document.getElementById('feedbackSearch');
+      if (searchEl) {
+        searchEl.addEventListener('input', function () {
+          searchQuery = searchEl.value || '';
+          renderFeedback();
+        });
+      }
+      var durationEl = document.getElementById('feedbackDuration');
+      if (durationEl) {
+        durationEl.addEventListener('change', function () {
+          activeVersion = durationEl.value || 'all';
+          renderFeedback();
+        });
+      }
+
+      applyLang(currentLang);
+      renderFeedback();
+    })();
+  </script>
+
+
+</body></html>

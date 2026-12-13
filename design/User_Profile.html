@@ -1,0 +1,735 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Profile — COLLABORA</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="dd99def0a554cd51===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#5D688A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#DAE2FF',
+        'on-primary-container': '#0E1A38',
+        'secondary': '#F7A5A5',
+        'on-secondary': '#390A0E',
+        'secondary-container': '#FFDAD9',
+        'on-secondary-container': '#541F21',
+        'orange': '#FFDBB6',
+        'on-orange': '#2A1802',
+        'orange-container': '#FFEEDF',
+        'on-orange-container': '#5A4227',
+        'yellow': '#F4CE72',
+        'on-yellow': '#251A00',
+        'yellow-container': '#FFEFD1',
+        'on-yellow-container': '#5A4400',
+        'background': '#FFFBFF',
+        'on-background': '#201A19',
+        'surface': '#FFF2EF',
+        'on-surface': '#201A19',
+        'surface-container-low': '#FBEEEB',
+        'surface-container': '#ECE0DD',
+        'surface-container-high': '#D0C4C1',
+        'on-surface-variant': '#4D4543',
+        'outline': '#76777E',
+        'outline-variant': '#ECE0DD',
+        'success': '#1B7A4B',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFEFD1',
+        'on-warning-container': '#5A4400',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Google Sans"', 'sans-serif'],
+        'headline': ['"Google Sans"', 'sans-serif'],
+        'title': ['"Google Sans"', 'sans-serif'],
+        'body': ['"Noto Sans Thai"', 'sans-serif'],
+        'label': ['"Noto Sans Thai"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.8px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700;800&amp;family=Noto+Sans+Thai:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Dark Top Header (Reference-Inspired) -->
+    <header class="sticky top-0 z-30 bg-on-surface text-surface">
+      <div class="max-w-[1440px] mx-auto px-4 md:px-8 h-16 flex items-center justify-between gap-4">
+        <a href="../explore-dashboard/ExploreDashboard.html" class="flex items-center gap-2.5 shrink-0">
+          <span class="w-8 h-8 rounded-md bg-primary flex items-center justify-center text-on-primary shadow-sm">
+            <span class="material-symbols-outlined text-[18px]">hub</span>
+          </span>
+          <span class="font-display text-title-lg text-surface tracking-tight" data-design-text-token="title-lg">COLLABORA</span>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-6" aria-label="Main navigation">
+          <a href="../user-profile/UserProfile.html" class="inline-flex items-center gap-2 text-surface font-label text-label-lg" aria-current="page">
+            <span class="material-symbols-outlined text-[18px]">person</span>
+            <span data-design-text-token="label-lg">Profile</span>
+          </a>
+          <a href="../explore-dashboard/ExploreDashboard.html" aria-label="Explore" class="text-surface/70 hover:text-surface transition-colors">
+            <span class="material-symbols-outlined text-[20px]">explore</span>
+          </a>
+          <a href="../my-projects/MyProjects.html" aria-label="My Projects" class="text-surface/70 hover:text-surface transition-colors">
+            <span class="material-symbols-outlined text-[20px]">folder_special</span>
+          </a>
+          <a href="../project-workspace/ProjectWorkspace.html" aria-label="My Workspace" class="text-surface/70 hover:text-surface transition-colors">
+            <span class="material-symbols-outlined text-[20px]">workspaces</span>
+          </a>
+          <a href="../task-board-flow/TaskBoardFlow.html" aria-label="Task Board" class="text-surface/70 hover:text-surface transition-colors">
+            <span class="material-symbols-outlined text-[20px]">account_tree</span>
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-3">
+          <div id="langSwitcher" class="inline-flex items-center rounded-full bg-surface/15 p-0.5 border border-surface/20 shrink-0" role="group" aria-label="Language switcher">
+          <button type="button" data-lang="en" class="px-2 py-0.5 rounded-full text-[11px] font-label text-surface/80 hover:text-surface transition-colors">EN</button>
+          <button type="button" data-lang="th" class="px-2 py-0.5 rounded-full text-[11px] font-label bg-surface text-on-surface transition-colors">ไทย</button>
+        </div>
+          <a href="../user-profile/UserProfile.html" aria-current="page" class="flex items-center gap-2.5 pl-1 pr-2 py-1 rounded-full bg-surface/15 transition-colors" aria-label="Profile">
+            <span class="w-8 h-8 rounded-full bg-surface/20 flex items-center justify-center text-surface">
+              <span class="material-symbols-outlined text-[18px]">person</span>
+            </span>
+            <div class="hidden lg:flex flex-col text-left leading-tight">
+              <span class="font-label text-label-md text-surface" data-design-text-token="label-md">Your Name</span>
+              <span class="text-[11px] text-surface/65">Profile</span>
+            </div>
+          </a>
+        </div>
+</div>
+    </header>
+
+    <!-- Dribbble-Inspired Editorial Profile Layout (Empty State) -->
+    <main class="flex-1 w-full bg-background py-8 md:py-12 pb-24 md:pb-14 flex flex-col">
+      <div class="max-w-[1280px] w-full mx-auto px-5 md:px-8 flex flex-col gap-10">
+
+        <!-- 2-Column Hero Split -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          <!-- Left: Compact Avatar + Name + Big Editorial Headline + Inline Stats + Pill CTAs -->
+          <div class="lg:col-span-6 flex flex-col items-start gap-4">
+            <div class="relative">
+              <div class="w-16 h-16 rounded-full bg-surface border border-outline-variant flex items-center justify-center text-on-surface-variant shadow-xs">
+                <span class="material-symbols-outlined text-[28px]">person</span>
+              </div>
+              <span class="absolute bottom-0 right-0 w-3.5 h-3.5 rounded-full bg-outline-variant border-2 border-background" title="Profile incomplete"></span>
+            </div>
+
+            <div class="flex flex-col gap-2">
+              <p id="profileName" class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Your Name</p>
+              <h1 id="profileBio" class="font-display text-display-lg-mobile md:text-display-lg text-on-surface tracking-tight max-w-xl" data-design-text-token="display-lg">
+                No headline added yet. Share what you build.
+              </h1>
+            </div>
+
+            <div class="flex items-center gap-4 flex-wrap text-body-md text-on-surface-variant" data-design-text-token="body-md">
+              <span><strong class="text-on-surface font-semibold">0</strong> projects</span>
+              <span><strong class="text-on-surface font-semibold">0</strong> collaborations</span>
+              <span><strong class="text-on-surface font-semibold">0</strong> endorsements</span>
+            </div>
+
+            <div class="flex items-center gap-2.5 pt-1 flex-wrap">
+              <a href="../edit-profile/EditProfile.html" id="editProfileBtn" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-on-surface text-surface font-label text-label-md hover:opacity-90 transition-opacity" data-design-text-token="label-md">
+                <span class="material-symbols-outlined text-[16px]">edit</span>
+                <span>Edit Profile</span>
+              </a>
+              <a href="../create-project/CreateProject.html" class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-background border border-outline-variant text-on-surface font-label text-label-md hover:bg-surface-container-low transition-colors" data-design-text-token="label-md">
+                <span>Create Project</span>
+              </a>
+              <button type="button" aria-label="Share profile" class="w-10 h-10 rounded-full border border-outline-variant bg-background text-on-surface hover:bg-surface-container-low flex items-center justify-center transition-colors">
+                <span class="material-symbols-outlined text-[18px]">share</span>
+              </button>
+              <button type="button" aria-label="More options" class="w-10 h-10 rounded-full border border-outline-variant bg-background text-on-surface hover:bg-surface-container-low flex items-center justify-center transition-colors">
+                <span class="material-symbols-outlined text-[18px]">more_horiz</span>
+              </button>
+            </div>
+
+            <div class="flex items-center gap-2 pt-1 text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+              <span>Status:</span>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-surface-container-low text-on-surface font-label text-label-sm">
+                <span class="w-2 h-2 rounded-full bg-primary"></span>
+                <span>Profile Incomplete</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- Right: Dark Rounded Showcase Card with Overlapping Circular Seal -->
+          <div class="lg:col-span-6 relative lg:pl-6">
+            <!-- Overlapping Circular Seal Badge -->
+            <div class="hidden sm:flex absolute -left-1 top-6 z-10 w-20 h-20 rounded-full bg-background border border-outline-variant shadow-md items-center justify-center">
+              <div class="w-16 h-16 rounded-full border border-dashed border-outline flex flex-col items-center justify-center text-on-surface">
+                <span class="text-[10px] font-label uppercase tracking-wider text-on-surface-variant">NEW</span>
+                <span class="material-symbols-outlined text-[20px] text-primary">hub</span>
+              </div>
+            </div>
+
+            <div class="relative rounded-3xl bg-on-surface text-surface p-7 md:p-9 overflow-hidden shadow-lg min-h-[270px] flex flex-col justify-between">
+              <!-- Subtle Ambient Glows -->
+              <div class="absolute -bottom-12 -left-10 w-56 h-56 rounded-full bg-primary/35 blur-3xl pointer-events-none"></div>
+              <div class="absolute -top-12 right-4 w-48 h-48 rounded-full bg-secondary/25 blur-3xl pointer-events-none"></div>
+
+              <div class="relative z-10 flex flex-col gap-3 sm:pl-12">
+                <span class="text-label-sm uppercase tracking-wider text-surface/60" data-design-text-token="label-sm">Collaboration Focus</span>
+                <div class="flex flex-col gap-1.5 font-title text-title-lg text-surface" data-design-text-token="title-lg">
+                  <span>No skills added yet</span>
+                  <span class="text-surface/65 font-normal text-title-md">Add your roles &amp; disciplines</span>
+                </div>
+              </div>
+
+              <div class="relative z-10 pt-6 sm:pl-12 flex flex-col gap-3">
+                <span class="text-label-sm text-surface/60" data-design-text-token="label-sm">Joined Teams &amp; Links</span>
+                <div class="grid grid-cols-3 gap-3">
+                  <div class="rounded-lg bg-surface/10 border border-surface/15 px-3 py-2 text-center text-label-sm text-surface/70">Empty</div>
+                  <div class="rounded-lg bg-surface/10 border border-surface/15 px-3 py-2 text-center text-label-sm text-surface/70">Empty</div>
+                  <div class="rounded-lg bg-surface/10 border border-surface/15 px-3 py-2 text-center text-label-sm text-surface/70">Empty</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Pill Tabs + Right Sort Dropdown -->
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-outline-variant pb-4">
+          <div class="flex items-center gap-2 overflow-x-auto" role="tablist" aria-label="Profile sections">
+            <button type="button" role="tab" aria-selected="true" data-tab="portfolio" class="profile-tab px-4 py-1.5 rounded-full bg-surface-container-low text-on-surface font-label text-label-md whitespace-nowrap" data-design-text-token="label-md">
+              Portfolio
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-tab="projects" class="profile-tab px-4 py-1.5 rounded-full text-on-surface-variant hover:text-on-surface font-label text-label-md whitespace-nowrap transition-colors" data-design-text-token="label-md">
+              Projects
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-tab="skills" class="profile-tab px-4 py-1.5 rounded-full text-on-surface-variant hover:text-on-surface font-label text-label-md whitespace-nowrap transition-colors" data-design-text-token="label-md">
+              Skills &amp; Interests
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-tab="about" class="profile-tab px-4 py-1.5 rounded-full text-on-surface-variant hover:text-on-surface font-label text-label-md whitespace-nowrap transition-colors" data-design-text-token="label-md">
+              About &amp; Links
+            </button>
+          </div>
+
+          <button type="button" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-lg border border-outline-variant bg-background text-on-surface font-label text-label-md hover:bg-surface-container-low transition-colors" data-design-text-token="label-md">
+            <span>All Slots</span>
+            <span class="material-symbols-outlined text-[16px]">expand_more</span>
+          </button>
+        </div>
+
+        <!-- Tab Panel: Portfolio (Clean 3-Column Empty Showcase Grid) -->
+        <section id="tab-portfolio" class="profile-panel grid grid-cols-1 md:grid-cols-3 gap-6">
+          <article class="group relative aspect-[4/3] rounded-2xl bg-primary-container/45 border border-outline-variant/60 flex flex-col items-center justify-center gap-2 p-5 overflow-hidden">
+            <span class="w-11 h-11 rounded-full bg-surface/85 flex items-center justify-center text-primary">
+              <span class="material-symbols-outlined text-[22px]">image</span>
+            </span>
+            <span class="font-title text-title-md text-on-primary-container" data-design-text-token="title-md">No Work Uploaded</span>
+            <span class="text-label-sm text-on-primary-container/75" data-design-text-token="label-sm">Portfolio Slot 1</span>
+            <div class="absolute bottom-3 right-3 flex items-center gap-1.5">
+              <span class="w-7 h-7 rounded-full bg-surface/90 text-on-surface-variant flex items-center justify-center">
+                <span class="material-symbols-outlined text-[14px]">favorite</span>
+              </span>
+              <span class="w-7 h-7 rounded-full bg-surface/90 text-on-surface-variant flex items-center justify-center">
+                <span class="material-symbols-outlined text-[14px]">bookmark</span>
+              </span>
+            </div>
+          </article>
+
+          <article class="group relative aspect-[4/3] rounded-2xl bg-surface-container-low border border-outline-variant/60 flex flex-col items-center justify-center gap-2 p-5 overflow-hidden">
+            <span class="w-11 h-11 rounded-full bg-surface flex items-center justify-center text-on-surface-variant">
+              <span class="material-symbols-outlined text-[22px]">add_photo_alternate</span>
+            </span>
+            <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">No Work Uploaded</span>
+            <span class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Portfolio Slot 2</span>
+            <div class="absolute bottom-3 right-3 flex items-center gap-1.5">
+              <span class="w-7 h-7 rounded-full bg-surface text-on-surface-variant flex items-center justify-center">
+                <span class="material-symbols-outlined text-[14px]">favorite</span>
+              </span>
+              <span class="w-7 h-7 rounded-full bg-surface text-on-surface-variant flex items-center justify-center">
+                <span class="material-symbols-outlined text-[14px]">bookmark</span>
+              </span>
+            </div>
+          </article>
+
+          <article class="group relative aspect-[4/3] rounded-2xl bg-orange-container/55 border border-outline-variant/60 flex flex-col items-center justify-center gap-2 p-5 overflow-hidden">
+            <span class="absolute top-3 right-3 w-7 h-7 rounded-full bg-surface/85 text-on-orange-container flex items-center justify-center">
+              <span class="material-symbols-outlined text-[15px]">web</span>
+            </span>
+            <span class="w-11 h-11 rounded-full bg-surface/85 flex items-center justify-center text-on-orange-container">
+              <span class="material-symbols-outlined text-[22px]">layers</span>
+            </span>
+            <span class="font-title text-title-md text-on-orange-container" data-design-text-token="title-md">No Work Uploaded</span>
+            <span class="text-label-sm text-on-orange-container/80" data-design-text-token="label-sm">Portfolio Slot 3</span>
+          </article>
+        </section>
+
+        <!-- Tab Panel: Projects (Empty State) -->
+        <section id="tab-projects" class="profile-panel hidden rounded-2xl border border-dashed border-outline-variant bg-surface-container-low p-10 text-center flex flex-col items-center gap-3">
+          <span class="w-12 h-12 rounded-full bg-surface flex items-center justify-center text-on-surface-variant">
+            <span class="material-symbols-outlined text-[24px]">folder_open</span>
+          </span>
+          <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">No Projects Yet</h2>
+          <p class="text-body-md text-on-surface-variant max-w-md" data-design-text-token="body-md">No created or joined projects yet.</p>
+          <a href="../explore-dashboard/ExploreDashboard.html" class="mt-1 px-5 py-2 rounded-full bg-surface border border-outline-variant font-label text-label-md text-primary hover:bg-surface-container" data-design-text-token="label-md">Explore Projects</a>
+        </section>
+
+        <!-- Tab Panel: Skills & Interests (Empty State) -->
+        <section id="tab-skills" class="profile-panel hidden grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="rounded-2xl border border-outline-variant bg-surface p-6 flex flex-col gap-3">
+            <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Skills</h2>
+            <p class="text-body-sm text-on-surface-variant" data-design-text-token="body-sm">No skills added yet.</p>
+          </div>
+          <div class="rounded-2xl border border-outline-variant bg-surface p-6 flex flex-col gap-3">
+            <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Interests</h2>
+            <p class="text-body-sm text-on-surface-variant" data-design-text-token="body-sm">No interests added yet.</p>
+          </div>
+        </section>
+
+        <!-- Tab Panel: About & Links (Empty State) -->
+        <section id="tab-about" class="profile-panel hidden rounded-2xl border border-outline-variant bg-surface p-6 flex flex-col gap-3">
+          <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Portfolio &amp; Links</h2>
+          <p class="text-body-sm text-on-surface-variant" data-design-text-token="body-sm">No portfolio links added yet.</p>
+        </section>
+
+        <!-- Bottom-Center Floating Black Pill Dock -->
+        <div class="flex justify-center pt-2">
+          <div class="inline-flex items-center gap-2 px-3 py-2 rounded-full bg-on-surface text-surface shadow-lg">
+            <a href="../explore-dashboard/ExploreDashboard.html" aria-label="Explore" class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center">
+              <span class="material-symbols-outlined text-[16px]">explore</span>
+            </a>
+            <a href="../my-projects/MyProjects.html" aria-label="My Projects" class="w-8 h-8 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center">
+              <span class="material-symbols-outlined text-[16px]">folder_special</span>
+            </a>
+            <a href="../project-workspace/ProjectWorkspace.html" aria-label="Workspace" class="w-8 h-8 rounded-full bg-orange-container text-on-orange-container flex items-center justify-center">
+              <span class="material-symbols-outlined text-[16px]">workspaces</span>
+            </a>
+            <a href="../create-project/CreateProject.html" aria-label="Create Project" class="w-8 h-8 rounded-full bg-surface/20 text-surface hover:bg-surface/30 flex items-center justify-center">
+              <span class="material-symbols-outlined text-[18px]">add</span>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+    <!-- Edit Profile Modal -->
+    <div id="editProfileModal" class="hidden fixed inset-0 z-50 bg-on-surface/50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="editProfileTitle">
+      <div class="bg-surface rounded-xl border border-outline-variant max-w-md w-full p-6 shadow-lg flex flex-col gap-4">
+        <div class="flex items-center justify-between">
+          <h2 id="editProfileTitle" class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Edit Profile</h2>
+          <button type="button" id="closeEditModal" aria-label="Close modal" class="w-8 h-8 rounded-full hover:bg-surface-container-low flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]">close</span>
+          </button>
+        </div>
+        <form id="editProfileForm" class="flex flex-col gap-4">
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Display Name</span>
+            <input id="editNameInput" type="text" value="Arin Chanthira" class="w-full px-3.5 py-2.5 rounded-md bg-surface border border-outline-variant text-body-md text-on-surface">
+          </label>
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Bio</span>
+            <textarea id="editBioInput" rows="3" class="w-full px-3.5 py-2.5 rounded-md bg-surface border border-outline-variant text-body-md text-on-surface">Final-year design student passionate about civic tools, sustainable campus apps, and tactile design systems. Looking to team up with engineers and illustrators.</textarea>
+          </label>
+          <div class="flex items-center justify-end gap-3 pt-2">
+            <button type="button" id="cancelEditBtn" class="px-4 py-2 rounded-md bg-surface border border-outline-variant font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Cancel</button>
+            <button type="submit" class="px-5 py-2 rounded-md bg-primary text-on-primary font-label text-label-lg" data-design-text-token="label-lg">Save Changes</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Profile Toast -->
+    <div id="profileToast" class="hidden fixed bottom-20 md:bottom-6 right-4 md:right-6 z-50 bg-success text-on-success px-4 py-3 rounded-md shadow-lg flex items-center gap-2.5">
+      <span class="material-symbols-outlined text-[20px]">check_circle</span>
+      <span class="font-label text-label-lg" data-design-text-token="label-lg">Profile updated!</span>
+    </div>
+
+    <!-- Desktop Footer -->
+    <footer class="hidden md:block border-t border-outline-variant bg-surface">
+      <div class="max-w-7xl mx-auto px-6 py-6 flex items-center justify-between text-body-sm text-on-surface-variant">
+        <span data-design-text-token="body-sm">COLLABORA — From Ideas to Impact.</span>
+        <div class="flex items-center gap-6">
+          <a href="../explore-dashboard/ExploreDashboard.html" class="hover:text-on-surface" data-design-text-token="body-sm">Explore</a>
+          <a href="../my-projects/MyProjects.html" class="hover:text-on-surface" data-design-text-token="body-sm">My Projects</a>
+          <a href="../project-workspace/ProjectWorkspace.html" class="hover:text-on-surface" data-design-text-token="body-sm">My Workspace</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-surface border-t border-outline-variant px-2 py-2 grid grid-cols-5 items-center" aria-label="Mobile navigation">
+      <a href="../explore-dashboard/ExploreDashboard.html" class="flex flex-col items-center gap-0.5 text-on-surface-variant">
+        <span class="material-symbols-outlined text-[22px]">explore</span>
+        <span class="font-label text-label-md" data-design-text-token="label-md">Explore</span>
+      </a>
+      <a href="../my-projects/MyProjects.html" class="flex flex-col items-center gap-0.5 text-on-surface-variant">
+        <span class="material-symbols-outlined text-[22px]">folder_special</span>
+        <span class="font-label text-label-md" data-design-text-token="label-md">My Projects</span>
+      </a>
+      <a href="../create-project/CreateProject.html" class="flex flex-col items-center gap-0.5 text-primary">
+        <span class="material-symbols-outlined text-[26px]">add_circle</span>
+        <span class="font-label text-label-md" data-design-text-token="label-md">Create</span>
+      </a>
+      <a href="../project-workspace/ProjectWorkspace.html" class="flex flex-col items-center gap-0.5 text-on-surface-variant">
+        <span class="material-symbols-outlined text-[22px]">workspaces</span>
+        <span class="font-label text-label-md" data-design-text-token="label-md">Workspace</span>
+      </a>
+      <a href="../user-profile/UserProfile.html" class="flex flex-col items-center gap-0.5 text-primary" aria-current="page">
+        <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;">person</span>
+        <span class="font-label text-label-md" data-design-text-token="label-md">Profile</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      const modal = document.getElementById('editProfileModal');
+      const openBtn = document.getElementById('editProfileBtn');
+      const closeBtn = document.getElementById('closeEditModal');
+      const cancelBtn = document.getElementById('cancelEditBtn');
+      const form = document.getElementById('editProfileForm');
+      const toast = document.getElementById('profileToast');
+
+      openBtn.addEventListener('click', () => modal.classList.remove('hidden'));
+      closeBtn.addEventListener('click', () => modal.classList.add('hidden'));
+      cancelBtn.addEventListener('click', () => modal.classList.add('hidden'));
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        document.getElementById('profileName').textContent = document.getElementById('editNameInput').value;
+        document.getElementById('profileBio').textContent = document.getElementById('editBioInput').value;
+        modal.classList.add('hidden');
+        toast.classList.remove('hidden');
+        setTimeout(() => toast.classList.add('hidden'), 3000);
+      });
+
+      const tabs = document.querySelectorAll('.profile-tab');
+      const panels = document.querySelectorAll('.profile-panel');
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const target = tab.dataset.tab;
+          tabs.forEach((t) => {
+            const active = t === tab;
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
+            t.classList.toggle('bg-surface-container-low', active);
+            t.classList.toggle('text-on-surface', active);
+            t.classList.toggle('text-on-surface-variant', !active);
+          });
+          panels.forEach((panel) => {
+            panel.classList.toggle('hidden', panel.id !== `tab-${target}`);
+          });
+        });
+      });
+    })();
+  </script>
+<script id="collabora-i18n">
+(function () {
+  const TH = {
+    "COLLABORA": "COLLABORA",
+    "Explore": "สำรวจ",
+    "Explore Feeds": "ฟีดสำรวจ",
+    "Explore Projects": "สำรวจโปรเจกต์",
+    "Discover": "ค้นพบ",
+    "Discover Projects": "ค้นหาโปรเจกต์",
+    "My Projects": "โปรเจกต์ของฉัน",
+    "Workspace": "พื้นที่ทำงาน",
+    "My Workspace": "พื้นที่ทำงาน",
+    "Project Workspace": "พื้นที่ทำงานโปรเจกต์",
+    "Task Board": "บอร์ดงาน",
+    "Create": "สร้าง",
+    "Applications": "ใบสมัคร",
+    "Application Management": "จัดการผู้สมัคร",
+    "Profile": "โปรไฟล์",
+    "User Profile": "โปรไฟล์ผู้ใช้",
+    "Your Name": "ชื่อของคุณ",
+    "Start a Project": "สร้างโปรเจกต์",
+    "Create Project": "สร้างโปรเจกต์",
+    "Create a New Project": "สร้างโปรเจกต์ใหม่",
+    "Save Draft": "บันทึกร่าง",
+    "Publish Project": "เผยแพร่โปรเจกต์",
+    "Cancel": "ยกเลิก",
+    "Back to Explore": "กลับไปหน้าสำรวจ",
+    "Back to Profile": "กลับไปหน้าโปรไฟล์",
+    "View Project": "ดูรายละเอียด",
+    "Project Detail": "รายละเอียดโปรเจกต์",
+    "Join Project": "เข้าร่วมโปรเจกต์",
+    "Apply to Join": "สมัครเข้าร่วม",
+    "Apply Now": "สมัครเลย",
+    "Open Roles": "ตำแหน่งที่เปิดรับ",
+    "Open Positions": "ตำแหน่งที่เปิดรับ",
+    "Roles Needed": "ตำแหน่งที่ต้องการ",
+    "Team Members": "สมาชิกในทีม",
+    "Project Lead": "หัวหน้าโปรเจกต์",
+    "About the Project": "เกี่ยวกับโปรเจกต์",
+    "Project Summary": "สรุปโปรเจกต์",
+    "Summary": "สรุป",
+    "Project Title": "ชื่อโปรเจกต์",
+    "Category": "หมวดหมู่",
+    "Timeline": "ระยะเวลา",
+    "All": "ทั้งหมด",
+    "Technology": "เทคโนโลยี",
+    "Design": "ดีไซน์",
+    "Games": "เกม",
+    "Education": "การศึกษา",
+    "Business": "ธุรกิจ",
+    "Recent": "ล่าสุด",
+    "Popular": "ยอดนิยม",
+    "All Disciplines": "ทุกสายงาน",
+    "Open Projects": "โปรเจกต์ที่เปิดรับ",
+    "Featured": "แนะนำ",
+    "Featured Projects": "โปรเจกต์แนะนำ",
+    "Suggestions": "คำแนะนำ",
+    "Topics": "หัวข้อ",
+    "Discovery Slots": "ช่องค้นพบ",
+    "Trending Now": "กำลังมาแรง",
+    "No Projects Published Yet": "ยังไม่มีโปรเจกต์ที่เผยแพร่",
+    "Start First!": "เริ่มเลย!",
+    "Like": "ถูกใจ",
+    "Comment": "แสดงความคิดเห็น",
+    "Post": "โพสต์",
+    "File": "ไฟล์",
+    "Image": "รูปภาพ",
+    "Public": "สาธารณะ",
+    "Invite": "เชิญ",
+    "Manage Team": "จัดการทีม",
+    "Open Workspace": "เข้าพื้นที่ทำงาน",
+    "Open Task Board": "เปิดบอร์ดงาน",
+    "Pending Review": "รอการพิจารณา",
+    "Shortlisted": "คัดเลือกไว้",
+    "Accepted": "ตอบรับแล้ว",
+    "Approve": "อนุมัติ",
+    "Decline": "ปฏิเสธ",
+    "Message": "ส่งข้อความ",
+    "View Profile": "ดูโปรไฟล์",
+    "Team Chat": "แชททีม",
+    "Group Chat": "แชทกลุ่ม",
+    "Shared Files": "ไฟล์ร่วมกัน",
+    "Milestones": "เป้าหมายงาน",
+    "Activity": "กิจกรรมล่าสุด",
+    "To Do": "ที่ต้องทำ",
+    "In Progress": "กำลังทำ",
+    "Review": "รอตรวจ",
+    "Done": "เสร็จแล้ว",
+    "Add Task": "เพิ่มงาน",
+    "Edit Profile": "แก้ไขโปรไฟล์",
+    "Save Changes": "บันทึกการเปลี่ยนแปลง",
+    "Profile Photo": "รูปโปรไฟล์",
+    "JPG or PNG, max 2MB": "ไฟล์ JPG หรือ PNG ขนาดไม่เกิน 2MB",
+    "Availability": "สถานะความพร้อม",
+    "Open to Collaborate": "พร้อมร่วมโปรเจกต์",
+    "Looking for Team": "กำลังหาทีม",
+    "Busy": "ไม่ว่างชั่วคราว",
+    "Basic Information": "ข้อมูลพื้นฐาน",
+    "Display Name": "ชื่อที่แสดง",
+    "Headline": "คำแนะนำตัวสั้นๆ",
+    "Bio": "เกี่ยวกับฉัน",
+    "Collaboration Focus": "ความเชี่ยวชาญในการร่วมงาน",
+    "Skills & Disciplines": "ทักษะและสายงาน",
+    "Skills & Interests": "ทักษะและความสนใจ",
+    "About & Links": "เกี่ยวกับและลิงก์",
+    "Portfolio & Links": "ผลงานและลิงก์",
+    "Portfolio / Website": "พอร์ตโฟลิโอ / เว็บไซต์",
+    "GitHub / Behance": "GitHub / Behance",
+    "No skills added yet": "ยังไม่ได้เพิ่มทักษะ",
+    "Add your roles & disciplines": "เพิ่มบทบาทและสายงานของคุณ",
+    "No headline added yet. Share what you build.": "ยังไม่ได้เพิ่มคำแนะนำตัว บอกเล่าสิ่งที่คุณสร้าง",
+    "Profile Incomplete": "โปรไฟล์ยังไม่สมบูรณ์",
+    "All Slots": "ทุกช่อง",
+    "No Work Uploaded": "ยังไม่มีผลงาน",
+    "No Projects Yet": "ยังไม่มีโปรเจกต์",
+    "Skills": "ทักษะ",
+    "Interests": "ความสนใจ",
+    "Completed Projects": "โปรเจกต์ที่ทำสำเร็จ",
+    "Portfolio": "ผลงาน",
+    "Projects": "โปรเจกต์",
+    "Created": "ที่สร้างเอง",
+    "Joined": "ที่เข้าร่วม",
+    "Drafts": "แบบร่าง",
+    "Empty": "ว่าง",
+    "Empty Slot": "ช่องว่าง",
+    "Max 8 skills": "สูงสุด 8 ทักษะ",
+    "Add": "เพิ่ม",
+    "Profile updated!": "อัปเดตโปรไฟล์เรียบร้อยแล้ว!",
+    "Welcome Back!": "ยินดีต้อนรับกลับมา!",
+    "Enter your details below to open your workspace": "กรอกข้อมูลด้านล่างเพื่อเข้าสู่พื้นที่ทำงานของคุณ",
+    "Enter your details below": "กรอกข้อมูลด้านล่างเพื่อเข้าสู่ระบบ",
+    "Create Account": "สร้างบัญชีใหม่",
+    "Start collaborating across disciplines": "เริ่มต้นทำงานร่วมกันข้ามสายงาน",
+    "From Ideas to Impact.": "จากไอเดียสู่ผลลัพธ์จริง",
+    "Find collaborators, ship prototypes, and grow together.": "ค้นหาเพื่อนร่วมทีม สร้างต้นแบบ และเติบโตไปด้วยกัน",
+    "Create your profile, join a team, and start building.": "สร้างโปรไฟล์ เข้าร่วมทีม และเริ่มลงมือสร้างโปรเจกต์",
+    "Collaborate across disciplines.": "ทำงานร่วมกันข้ามสายงาน",
+    "Full Name": "ชื่อ-นามสกุล",
+    "Email": "อีเมล",
+    "Primary Discipline": "สายงานหลัก",
+    "Select your discipline": "เลือกสายงานของคุณ",
+    "UI/UX Design": "ออกแบบ UI/UX",
+    "Frontend Engineering": "พัฒนา Frontend",
+    "Backend & AI": "พัฒนา Backend & AI",
+    "Product & Strategy": "ผลิตภัณฑ์และกลยุทธ์",
+    "Sound & Media": "เสียงและสื่อสร้างสรรค์",
+    "Password": "รหัสผ่าน",
+    "Remember me": "จดจำฉันไว้",
+    "Forgot password?": "ลืมรหัสผ่าน?",
+    "Log in": "เข้าสู่ระบบ",
+    "Log in with Google": "เข้าสู่ระบบด้วย Google",
+    "Sign Up": "สมัครสมาชิก",
+    "Sign up with Google": "สมัครสมาชิกด้วย Google",
+    "Don't have an account?": "ยังไม่มีบัญชีใช่ไหม?",
+    "Already have an account?": "มีบัญชีอยู่แล้ว?",
+    "I agree to COLLABORA's Terms & Community Guidelines": "ฉันยอมรับข้อกำหนดและแนวทางชุมชนของ COLLABORA",
+    "I agree to Terms & Guidelines": "ฉันยอมรับข้อกำหนดและแนวทางชุมชน"
+  };
+
+  const TH_PH = {
+    "you@university.edu": "you@university.edu",
+    "Enter your password": "กรอกรหัสผ่านของคุณ",
+    "Create a password (min. 8 chars)": "ตั้งรหัสผ่าน (อย่างน้อย 8 ตัวอักษร)",
+    "Arin S.": "อาริน ส.",
+    "Search projects, skills, or roles...": "ค้นหาโปรเจกต์ ทักษะ หรือตำแหน่ง..."
+  };
+
+  const switcher = document.getElementById("langSwitcher");
+  if (!switcher) return;
+  const isAuth = !!document.getElementById("loginForm") || !!document.getElementById("signUpForm") || location.pathname.includes("Login") || location.pathname.includes("SignUp");
+
+  function setActivePill(lang) {
+    switcher.querySelectorAll("button[data-lang]").forEach((btn) => {
+      const active = btn.dataset.lang === lang;
+      if (isAuth) {
+        btn.className = active
+          ? "px-2.5 py-0.5 rounded-full text-[11px] font-label bg-on-surface text-surface transition-colors"
+          : "px-2.5 py-0.5 rounded-full text-[11px] font-label text-on-surface-variant hover:text-on-surface transition-colors";
+      } else {
+        btn.className = active
+          ? "px-2 py-0.5 rounded-full text-[11px] font-label bg-surface text-on-surface transition-colors"
+          : "px-2 py-0.5 rounded-full text-[11px] font-label text-surface/80 hover:text-surface transition-colors";
+      }
+    });
+  }
+
+  function translateDOM(lang) {
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
+    let node;
+    while ((node = walker.nextNode())) {
+      const parent = node.parentElement;
+      if (!parent || parent.closest("#langSwitcher") || parent.tagName === "SCRIPT" || parent.tagName === "STYLE") continue;
+      if (parent.classList && parent.classList.contains("material-symbols-outlined")) continue;
+      const raw = node.nodeValue;
+      const trimmed = raw.trim();
+      if (!trimmed) continue;
+      if (node.__enText === undefined) node.__enText = raw;
+      if (lang === "th") {
+        const enTrimmed = node.__enText.trim();
+        if (TH[enTrimmed]) {
+          node.nodeValue = node.__enText.replace(enTrimmed, TH[enTrimmed]);
+        }
+      } else {
+        node.nodeValue = node.__enText;
+      }
+    }
+    document.querySelectorAll("input[placeholder], textarea[placeholder]").forEach((el) => {
+      if (el.dataset.enPh === undefined) el.dataset.enPh = el.getAttribute("placeholder") || "";
+      const enPh = el.dataset.enPh;
+      el.setAttribute("placeholder", lang === "th" && TH_PH[enPh] ? TH_PH[enPh] : enPh);
+    });
+    document.documentElement.lang = lang === "th" ? "th" : "en";
+    setActivePill(lang);
+  }
+
+  switcher.addEventListener("click", (e) => {
+    const btn = e.target.closest("button[data-lang]");
+    if (!btn) return;
+    const lang = btn.dataset.lang;
+    try { localStorage.setItem("collabora_lang", lang); } catch (_) {}
+    translateDOM(lang);
+  });
+
+  let saved = "th";
+  try { saved = localStorage.getItem("collabora_lang") || "th"; } catch (_) {}
+  translateDOM(saved);
+})();
+</script>
+<script id="collabora-data-sync">
+(function () {
+  try {
+    const user = JSON.parse(localStorage.getItem('collabora_user') || '{}');
+    const projects = JSON.parse(localStorage.getItem('collabora_projects') || '[]');
+    if (user.name) {
+      document.querySelectorAll('header a[href*="UserProfile"] span.font-label').forEach((el) => {
+        el.textContent = user.name;
+      });
+      const mainTitle = document.querySelector('main h2, main .text-title-lg');
+      if (mainTitle && mainTitle.textContent.trim() === 'Your Name') mainTitle.textContent = user.name;
+    }
+    const bioEl = document.getElementById('profileBio');
+    if (bioEl && (user.headline || user.bio)) {
+      bioEl.textContent = user.headline || user.bio;
+    }
+    if (projects.length > 0) {
+      const strongs = document.querySelectorAll('main strong');
+      if (strongs[0]) strongs[0].textContent = String(projects.length);
+    }
+  } catch (_) {}
+})();
+</script>
+
+
+</body></html>
